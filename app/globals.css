@@ -11,6 +11,10 @@
   - dev      : a refined dark editor palette (soft azure accent)
 */
 
+section[id] {
+  scroll-margin-top: 5rem;
+}
+
 :root,
 [data-theme='business'] {
   --color-bg: 244 241 234;
@@ -42,7 +46,6 @@
 
 @layer base {
   html {
-    scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
   }
 
