@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { motion, useScroll, useMotionValueEvent, AnimatePresence } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 import { useTheme } from '@/context/ThemeProvider';
@@ -20,13 +20,54 @@ export default function Nav() {
   const content = getContent(mode);
   const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
+
+  // Holds the target section while the mobile menu plays its exit animation.
+  const pendingHref = useRef<string | null>(null);
+
   const { scrollY } = useScroll();
 
   useMotionValueEvent(scrollY, 'change', (y) => {
     const prev = scrollY.getPrevious() ?? 0;
-    if (open) return setHidden(false);
+    if (open) {
+      setHidden(false);
+      return;
+    }
     setHidden(y > prev && y > 200);
   });
+
+  const scrollToSection = (href: string) => {
+    const target = document.querySelector(href);
+    if (!target) return;
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Keep the bar visible for the duration of the scroll so the transform
+    // animation can't fight the scroll.
+    setHidden(false);
+    target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+
+    // Keep the URL hash in sync without letting the browser jump.
+    window.history.replaceState(null, '', href);
+  };
+
+  // Desktop: nothing is animating, so scroll immediately.
+  const handleDesktopClick = (event: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    event.preventDefault();
+    scrollToSection(href);
+  };
+
+  // Mobile: close first, scroll once the panel has finished collapsing.
+  const handleMobileClick = (event: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    event.preventDefault();
+    pendingHref.current = href;
+    setOpen(false);
+  };
+
+  const handleExitComplete = () => {
+    const href = pendingHref.current;
+    pendingHref.current = null;
+    if (href) scrollToSection(href);
+  };
 
   return (
     <motion.nav
@@ -35,7 +76,11 @@ export default function Nav() {
       className="fixed inset-x-0 top-0 z-50 border-b border-border bg-background/80 backdrop-blur-md backdrop-saturate-150"
     >
       <div className="mx-auto flex max-w-wrap items-center justify-between px-6 py-3.5 sm:px-8">
-        <a href="#top" className="flex items-baseline gap-3">
+        <a
+          href="#top"
+          onClick={(e) => handleDesktopClick(e, '#top')}
+          className="flex items-baseline gap-3"
+        >
           <span className="font-serif text-lg font-semibold tracking-tight text-foreground">
             {portfolio.identity.name}
           </span>
@@ -49,6 +94,7 @@ export default function Nav() {
             <a
               key={href}
               href={href}
+              onClick={(e) => handleDesktopClick(e, href)}
               className="group relative text-sm text-muted transition-colors hover:text-foreground"
             >
               {label}
@@ -62,8 +108,9 @@ export default function Nav() {
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
-            aria-label="Toggle menu"
+            aria-label={open ? 'Close menu' : 'Open menu'}
             aria-expanded={open}
+            aria-controls="mobile-nav"
             className="text-foreground md:hidden"
           >
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -71,9 +118,10 @@ export default function Nav() {
         </div>
       </div>
 
-      <AnimatePresence>
+      <AnimatePresence onExitComplete={handleExitComplete}>
         {open && (
           <motion.div
+            id="mobile-nav"
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
@@ -85,7 +133,7 @@ export default function Nav() {
                 <a
                   key={href}
                   href={href}
-                  onClick={() => setOpen(false)}
+                  onClick={(e) => handleMobileClick(e, href)}
                   className="py-2 text-sm text-muted transition-colors hover:text-foreground"
                 >
                   {label}
