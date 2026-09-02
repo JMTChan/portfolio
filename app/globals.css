@@ -10,11 +10,6 @@
   - business : warm editorial "paper" identity (ink-blue accent)
   - dev      : a refined dark editor palette (soft azure accent)
 */
-
-section[id] {
-  scroll-margin-top: 5rem;
-}
-
 :root,
 [data-theme='business'] {
   --color-bg: 244 241 234;
