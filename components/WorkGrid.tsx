@@ -41,6 +41,12 @@ function Tags({ tags }: { tags: string[] }) {
   );
 }
 
+function Category({ children }: { children: string }) {
+  return (
+    <p className="font-mono text-[10px] uppercase tracking-wider text-subtle">{children}</p>
+  );
+}
+
 function LinkRow({ project, kind }: { project: Project; kind: Kind }) {
   if (project.url) {
     return (
@@ -68,9 +74,6 @@ function FeatureCard({ project, kind }: { project: Project; kind: Kind }) {
   return (
     <article className="group grid overflow-hidden rounded border border-border bg-surface transition-colors duration-300 ease-editorial hover:border-border-strong md:grid-cols-2">
       <div className="relative min-h-[220px] overflow-hidden md:min-h-[360px]">
-        <span className="absolute left-4 top-4 z-10 rounded bg-background/85 px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-subtle backdrop-blur">
-          {project.category}
-        </span>
         {imgSrc ? (
           <img
             src={imgSrc}
@@ -83,6 +86,7 @@ function FeatureCard({ project, kind }: { project: Project; kind: Kind }) {
         )}
       </div>
       <div className="flex flex-col justify-center gap-4 p-6 md:p-8">
+        <Category>{project.category}</Category>
         <div className="flex items-baseline justify-between gap-3">
           <h3 className="font-serif text-2xl font-semibold text-foreground md:text-3xl">{project.title}</h3>
           <span className="font-mono text-xs text-subtle">{project.year}</span>
@@ -103,9 +107,6 @@ function GridCard({ project, kind }: { project: Project; kind: Kind }) {
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded border border-border bg-surface transition-colors duration-300 ease-editorial hover:border-border-strong">
       <div className="relative aspect-[16/10] overflow-hidden">
-        <span className="absolute left-3 top-3 z-10 rounded bg-background/85 px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-subtle backdrop-blur">
-          {project.category}
-        </span>
         {imgSrc ? (
           <img
             src={imgSrc}
@@ -118,7 +119,8 @@ function GridCard({ project, kind }: { project: Project; kind: Kind }) {
         )}
       </div>
       <div className="flex flex-1 flex-col p-5">
-        <div className="flex items-baseline justify-between gap-3">
+        <Category>{project.category}</Category>
+        <div className="mt-2 flex items-baseline justify-between gap-3">
           <h3 className="font-serif text-xl font-semibold text-foreground">{project.title}</h3>
           <span className="font-mono text-xs text-subtle">{project.year}</span>
         </div>

@@ -58,6 +58,7 @@ export interface Identity {
   location: string;
   email: string;
   phone: string;
+  githubUrl: string;
   /** one resume per mode: light for business, dark for dev */
   resumeUrl: Record<Mode, string>;
 }
@@ -84,6 +85,7 @@ export const portfolio: PortfolioData = {
     location: 'Davao City, Philippines',
     email: 'jaspermarc911@yahoo.com',
     phone: '+63 977 218 7379',
+    githubUrl: 'https://github.com/JMTChan',
     resumeUrl: {
       business:
         'https://drive.google.com/file/d/1M4QUYRWO5amJUTc5LEf0APvB629kZ2zI/view?usp=sharing',
@@ -102,7 +104,7 @@ export const portfolio: PortfolioData = {
       skills: ['Wix Studio', 'Velo', 'CMS Collections', 'Jotform Automation', 'SEO Optimization'],
       about: [
         'I build the kind of websites that quietly do their job well, fast, responsive, and built with intention rather than decoration.',
-        'For 3+ years I have designed and developed custom sites using Wix Classic, Wix Studio, and Velo, from business and CMS-driven platforms to legal practice sites and political campaign pages.',
+        'Over 5 years of client work, I have designed and developed custom sites using Wix Classic, Wix Studio, and Velo, from business and CMS-driven platforms to legal practice sites and political campaign pages.',
         'Most of my work comes from returning clients, which I take as the best signal I am doing something right.',
       ],
       emphasisGroup: 'Wix Ecosystem',
@@ -114,7 +116,7 @@ export const portfolio: PortfolioData = {
     },
     dev: {
       role: 'AI-Assisted Full-Stack Engineer',
-      headline: 'Building scalable React apps and edge-deployed systems.',
+      headline: 'I build marketplaces and online stores for local businesses.',
       heroType: 'Shipped end to end.',
       tagline: 'Next.js · TypeScript · Full-stack',
       kicker: 'Open to contract & full-time roles',
@@ -123,7 +125,7 @@ export const portfolio: PortfolioData = {
       about: [
         'I build full-stack web applications with an AI-assisted workflow, typed end to end, deployed to the edge, and shipped fast without cutting corners on craft.',
         'My current focus is Next.js and TypeScript on the frontend, Prisma and Neon Postgres for data, Stripe Connect for payments, and Cloudflare R2 for storage. I lean on tools like Claude Code to move quickly through complex features.',
-        'The foundation is 3+ years of production client work on Wix Studio and Velo. That product instinct, shipping for real users and returning clients — carries directly into the systems I build now.',
+        'The foundation is 5 years of client work, much of it on Wix Studio and Velo. That product instinct, shipping for real users and returning clients, carries directly into the systems I build now.',
       ],
       emphasisGroup: 'Modern Web',
       projectsTitle: 'Shipped Systems',
