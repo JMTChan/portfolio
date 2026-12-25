@@ -1,7 +1,8 @@
 'use client';
 
-import { motion, useReducedMotion, type HTMLMotionProps } from 'framer-motion';
+import { motion, type HTMLMotionProps } from 'framer-motion';
 import type { ReactNode } from 'react';
+import { useReducedMotion } from '@/lib/use-reduced-motion';
 
 interface RevealProps extends HTMLMotionProps<'div'> {
   children: ReactNode;
@@ -14,6 +15,8 @@ export default function Reveal({ children, delay = 0, ...rest }: RevealProps) {
 
   return (
     <motion.div
+      // `initial` is only read on mount, so remount when the setting is known.
+      key={reduce ? 'static' : 'animated'}
       initial={reduce ? false : { opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '0px 0px -8% 0px' }}

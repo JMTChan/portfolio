@@ -52,6 +52,11 @@
       color 0.4s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
+  /* A saved "dev" visitor: hide the business HTML until the dev text is in. */
+  [data-restoring] body > * {
+    visibility: hidden;
+  }
+
   ::selection {
     @apply bg-accent text-on-accent;
   }

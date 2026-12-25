@@ -1,7 +1,7 @@
 'use client';
 
-import { useReducedMotion } from 'framer-motion';
 import { portfolio } from '@/lib/portfolio-data';
+import { useReducedMotion } from '@/lib/use-reduced-motion';
 
 export default function Marquee() {
   const reduce = useReducedMotion();

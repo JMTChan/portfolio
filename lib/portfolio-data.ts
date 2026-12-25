@@ -3,6 +3,9 @@ import type { Mode } from '@/context/ThemeProvider';
 /** Prefix for files in /public when the site is served under a basePath. */
 export const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 
+/** Where the site is hosted; social previews need absolute URLs. Update for a custom domain. */
+export const SITE_ORIGIN = 'https://jmtchan.github.io';
+
 /* ------------------------------------------------------------------ */
 /*  Types                                                              */
 /* ------------------------------------------------------------------ */
@@ -194,7 +197,7 @@ export const portfolio: PortfolioData = {
         'A multi-vendor marketplace, community newspaper, and business directory for Fond du Lac, Wisconsin. Built as an AI-assisted Next.js application with Stripe Connect, Cloudflare R2, and Neon Postgres.',
       tags: ['Next.js', 'TypeScript', 'Prisma', 'Stripe Connect', 'Tailwind'],
       url: 'https://ilovefdl.com',
-      image: '/assets/ilovefdl.png',
+      image: '/assets/ilovefdl.webp',
     },
     {
       slug: 'daniels-for-us',
@@ -207,7 +210,7 @@ export const portfolio: PortfolioData = {
         'Political campaign website for Attorney Sholdon Daniels, built on Wix Studio with responsive layouts, modern UI/UX, and custom functionality for engagement and accessibility.',
       tags: ['Wix Studio', 'Velo', 'Responsive', 'UI/UX'],
       url: 'https://danielsforus.com',
-      image: '/assets/danielsforus.png',
+      image: '/assets/danielsforus.webp',
     },
     {
       slug: 'sholdon-daniels-pllc',
@@ -220,7 +223,7 @@ export const portfolio: PortfolioData = {
         'Professional legal practice website with modern UI/UX, responsive design, and a clear client-facing communication structure. Built and maintained on Wix Studio.',
       tags: ['Wix Studio', 'Velo', 'SEO', 'UI/UX'],
       url: 'https://sholdondaniels.com',
-      image: '/assets/sholdondaniels.png',
+      image: '/assets/sholdondaniels.webp',
     },
     {
       slug: 'humanitas-staffing',
@@ -233,7 +236,7 @@ export const portfolio: PortfolioData = {
         'Replaced PDF-based application workflows with a custom Jotform solution integrated into a Wix website — streamlining the application process and improving accessibility.',
       tags: ['Wix', 'Jotform', 'Automation'],
       url: 'https://humanitasholdings.com',
-      image: '/assets/humanitasholding.png',
+      image: '/assets/humanitasholding.webp',
     },
     {
       slug: 'ancilla-corporation',
@@ -246,7 +249,7 @@ export const portfolio: PortfolioData = {
         'Responsive business website built on Wix Studio with modern layouts, responsive sections, and an SEO-focused structure.',
       tags: ['Wix Studio', 'Responsive', 'SEO'],
       url: 'https://ancillaco.com',
-      image: '/assets/ancillaco.png',
+      image: '/assets/ancillaco.webp',
     },
     {
       slug: 'achieve-greatness',
@@ -259,7 +262,7 @@ export const portfolio: PortfolioData = {
         'Responsive business website built with Wix and Velo — custom layouts, CMS-driven pages, and interactive features tailored to client requirements.',
       tags: ['Wix', 'Velo', 'CMS'],
       url: 'https://achievegreatness.co',
-      image: '/assets/achievegreatness.png',
+      image: '/assets/achievegreatness.webp',
     },
   ],
 
@@ -277,7 +280,7 @@ export const portfolio: PortfolioData = {
         'An interactive penetration-testing environment with reinforcement-learning agents trained via automated GitHub Actions pipelines, visualized through a Next.js frontend. A personal experiment in security tooling and RL.',
       tags: ['Next.js', 'GitHub Actions', 'RL', 'Visualization'],
       url: 'https://jmtchan.github.io/red-team-sim/',
-      image: '/assets/redteamsim.png',
+      image: '/assets/redteamsim.webp',
     },
   ],
 

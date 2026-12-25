@@ -1,13 +1,15 @@
 'use client';
 
 import {
+  Fragment,
   createContext,
   useContext,
-  useEffect,
   useState,
   useCallback,
   type ReactNode,
 } from 'react';
+import { MODE_STORAGE_KEY } from '@/lib/theme-script';
+import { useIsomorphicLayoutEffect } from '@/lib/use-isomorphic-layout-effect';
 
 export type Mode = 'business' | 'dev';
 
@@ -24,45 +26,50 @@ interface ThemeContextValue {
 
 const ThemeContext = createContext<ThemeContextValue | undefined>(undefined);
 
-const STORAGE_KEY = 'portfolio-mode';
-
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  // Default to "business" (the paper identity). Static export renders this on
-  // the server, then the effect below reconciles with any stored preference.
-  const [isDevMode, setIsDevMode] = useState(false);
+  // The static HTML is always rendered in "business" mode. If the visitor saved
+  // "dev", the script in app/layout.tsx has already applied the dev palette and
+  // hidden the page content; the effect below swaps the content before paint.
+  const [mode, setModeState] = useState<Mode>('business');
+  const [restored, setRestored] = useState(false);
 
-  // Read persisted preference once on mount (guarded for the static-export
-  // server pass where `window` does not exist).
-  useEffect(() => {
+  useIsomorphicLayoutEffect(() => {
+    const root = document.documentElement;
+    // Read storage rather than data-theme: if hydration fails, React re-renders
+    // <html> and resets the attribute to "business".
     try {
-      const stored = window.localStorage.getItem(STORAGE_KEY) as Mode | null;
-      if (stored === 'dev') setIsDevMode(true);
-      else if (stored === 'business') setIsDevMode(false);
+      if (window.localStorage.getItem(MODE_STORAGE_KEY) === 'dev') {
+        root.setAttribute('data-theme', 'dev');
+        setModeState('dev');
+        setRestored(true);
+      }
+    } catch {
+      /* ignore unavailable storage */
+    }
+    root.removeAttribute('data-restoring');
+  }, []);
+
+  const setMode = useCallback((next: Mode) => {
+    setModeState(next);
+    document.documentElement.setAttribute('data-theme', next);
+    try {
+      window.localStorage.setItem(MODE_STORAGE_KEY, next);
     } catch {
       /* ignore unavailable storage */
     }
   }, []);
 
-  // Reflect state onto <html data-theme="..."> so the CSS variables swap,
-  // and persist the choice.
-  useEffect(() => {
-    const mode: Mode = isDevMode ? 'dev' : 'business';
-    document.documentElement.setAttribute('data-theme', mode);
-    try {
-      window.localStorage.setItem(STORAGE_KEY, mode);
-    } catch {
-      /* ignore unavailable storage */
-    }
-  }, [isDevMode]);
-
-  const toggleMode = useCallback(() => setIsDevMode((v) => !v), []);
-  const setMode = useCallback((mode: Mode) => setIsDevMode(mode === 'dev'), []);
+  const toggleMode = useCallback(
+    () => setMode(mode === 'dev' ? 'business' : 'dev'),
+    [mode, setMode],
+  );
 
   return (
     <ThemeContext.Provider
-      value={{ isDevMode, mode: isDevMode ? 'dev' : 'business', toggleMode, setMode }}
+      value={{ isDevMode: mode === 'dev', mode, toggleMode, setMode }}
     >
-      {children}
+      {/* Remount on restore so the business content doesn't play its exit animation. */}
+      <Fragment key={restored ? 'restored' : 'initial'}>{children}</Fragment>
     </ThemeContext.Provider>
   );
 }

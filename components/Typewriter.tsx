@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { useReducedMotion } from 'framer-motion';
+import { useReducedMotion } from '@/lib/use-reduced-motion';
 
 interface TypewriterProps {
   text: string;
@@ -25,7 +25,7 @@ export default function Typewriter({
   className = '',
 }: TypewriterProps) {
   const reduce = useReducedMotion();
-  const [shown, setShown] = useState(reduce ? text : '');
+  const [shown, setShown] = useState('');
 
   useEffect(() => {
     if (reduce) {

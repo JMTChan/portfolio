@@ -36,8 +36,8 @@ jobs:
 
       - name: Build static site
         env:
-          # This repo is served at https://jmtchan.github.io/test-port,
-          # so every asset/link must be prefixed with /test-port.
+          # This repo is served at https://jmtchan.github.io/portfolio,
+          # so every asset/link must be prefixed with /portfolio.
           # Change this if you rename the repo or move to a custom domain.
           NEXT_PUBLIC_BASE_PATH: /portfolio
         run: npm run build
