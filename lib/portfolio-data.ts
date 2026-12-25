@@ -192,7 +192,7 @@ export const portfolio: PortfolioData = {
       year: 2026,
       track: 'dev',
       featured: true,
-      category: 'Full-stack · AI-assisted · 2026',
+      category: 'Full-stack · Marketplace & newspaper · 2026',
       blurb:
         'A multi-vendor marketplace, community newspaper, and business directory for Fond du Lac, Wisconsin. Built as an AI-assisted Next.js application with Stripe Connect, Cloudflare R2, and Neon Postgres.',
       tags: ['Next.js', 'TypeScript', 'Prisma', 'Stripe Connect', 'Tailwind'],
