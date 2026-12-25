@@ -58,7 +58,8 @@ export interface Identity {
   location: string;
   email: string;
   phone: string;
-  resumeUrl: string;
+  /** one resume per mode: light for business, dark for dev */
+  resumeUrl: Record<Mode, string>;
 }
 
 export interface PortfolioData {
@@ -83,8 +84,11 @@ export const portfolio: PortfolioData = {
     location: 'Davao City, Philippines',
     email: 'jaspermarc911@yahoo.com',
     phone: '+63 977 218 7379',
-    resumeUrl:
-      'https://drive.google.com/file/d/18OPqP3MumwwVhrCqBS9LWZMJ_fU2TUqu/view?usp=sharing',
+    resumeUrl: {
+      business:
+        'https://drive.google.com/file/d/1M4QUYRWO5amJUTc5LEf0APvB629kZ2zI/view?usp=sharing',
+      dev: 'https://drive.google.com/file/d/1kVVAOnqyyUaCoxlcQGlmwOH85cuNN17v/view?usp=sharing',
+    },
   },
 
   content: {

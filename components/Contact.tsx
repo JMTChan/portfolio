@@ -19,7 +19,7 @@ export default function Contact() {
     { icon: Mail, label: 'Email', value: id.email, href: `mailto:${id.email}` },
     { icon: Phone, label: 'Phone', value: id.phone, href: `tel:${id.phone.replace(/\s/g, '')}` },
     { icon: MapPin, label: 'Location', value: id.location, href: null },
-    { icon: FileText, label: 'Resume', value: 'View Resume', href: id.resumeUrl },
+    { icon: FileText, label: 'Resume', value: 'View Resume', href: id.resumeUrl[mode] },
   ];
 
   return (
