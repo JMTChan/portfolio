@@ -1,7 +1,7 @@
 'use client';
 
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowRight, Github, Mail, Phone, MapPin, FileText } from 'lucide-react';
+import { ArrowRight, Github, Linkedin, Mail, Phone, MapPin, FileText } from 'lucide-react';
 import { useTheme } from '@/context/ThemeProvider';
 import { getContent, portfolio } from '@/lib/portfolio-data';
 import SectionHead from './SectionHead';
@@ -20,6 +20,7 @@ export default function Contact() {
     { icon: Phone, label: 'Phone', value: id.phone, href: `tel:${id.phone.replace(/\s/g, '')}` },
     { icon: MapPin, label: 'Location', value: id.location, href: null },
     { icon: Github, label: 'GitHub', value: '@JMTChan', href: id.githubUrl },
+    { icon: Linkedin, label: 'LinkedIn', value: 'jaspermarc-chan', href: id.linkedinUrl },
     { icon: FileText, label: 'Resume', value: 'View Resume', href: id.resumeUrl[mode] },
   ];
 

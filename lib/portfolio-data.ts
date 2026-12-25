@@ -59,6 +59,7 @@ export interface Identity {
   email: string;
   phone: string;
   githubUrl: string;
+  linkedinUrl: string;
   /** one resume per mode: light for business, dark for dev */
   resumeUrl: Record<Mode, string>;
 }
@@ -86,6 +87,7 @@ export const portfolio: PortfolioData = {
     email: 'jaspermarc911@yahoo.com',
     phone: '+63 977 218 7379',
     githubUrl: 'https://github.com/JMTChan',
+    linkedinUrl: 'https://linkedin.com/in/jaspermarc-chan/',
     resumeUrl: {
       business:
         'https://drive.google.com/file/d/1M4QUYRWO5amJUTc5LEf0APvB629kZ2zI/view?usp=sharing',
@@ -162,8 +164,8 @@ export const portfolio: PortfolioData = {
       periods: ['Apr 2023 – Nov 2023', 'May 2025 – Present'],
       bullets: [
         'Designed and developed custom Wix websites using Wix Classic and Velo.',
-        'Built ilovefdl.com as an AI-assisted full-stack Next.js app using Claude Code, TypeScript, Tailwind, Prisma, Neon Postgres, Stripe Connect, Cloudflare R2, and Vercel.',
-        'Contributed to a multi-vendor marketplace, community newspaper, and business directory platform for Fond du Lac, Wisconsin.',
+        'Built ilovefdl.com, a multi-vendor marketplace, community newspaper, and business directory for Fond du Lac, Wisconsin, as an AI-assisted Next.js app using Claude Code, TypeScript, Tailwind, Prisma, Neon Postgres, Stripe Connect, Cloudflare R2, and Vercel.',
+        'Built loveyoulocal.com, a coffee store with subscriptions and an affiliate program, and buylocalwisconsin.com, a statewide multi-vendor marketplace, with Next.js, TypeScript, Prisma, and Stripe.',
         'Maintained and updated existing client websites for performance, responsiveness, and scalability.',
       ],
     },
