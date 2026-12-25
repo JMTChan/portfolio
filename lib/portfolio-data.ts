@@ -164,12 +164,12 @@ export const portfolio: PortfolioData = {
     {
       company: 'Attorney Sholdon Daniels, PLLC',
       role: 'Wix Website Designer & Wix Studio Developer',
-      periods: ['Jan 2024 – Dec 2024', 'Jun 2025 – Present'],
+      periods: ['Jan 2024 – Dec 2024', 'Jun 2025 – May 2026'],
       bullets: [
         'Designed and developed custom Wix and Wix Studio sites for legal and political campaign projects.',
         'Built and maintained DanielsForUS.com and sholdondaniels.com using Wix Studio with responsive layouts and modern UI/UX.',
         'Implemented custom functionality and optimized performance for client engagement and accessibility.',
-        'Provided ongoing maintenance, updates, and technical support.',
+        'Provided maintenance, updates, and technical support.',
       ],
     },
     {
