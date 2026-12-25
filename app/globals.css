@@ -52,7 +52,7 @@
       color 0.4s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
-  /* A saved "dev" visitor: hide the business HTML until the dev text is in. */
+  /* Visitor saved the other mode: hide the default HTML until its text is in. */
   [data-restoring] body > * {
     visibility: hidden;
   }

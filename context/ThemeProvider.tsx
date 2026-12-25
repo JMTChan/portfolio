@@ -8,7 +8,7 @@ import {
   useCallback,
   type ReactNode,
 } from 'react';
-import { MODE_STORAGE_KEY } from '@/lib/theme-script';
+import { DEFAULT_MODE, MODE_STORAGE_KEY } from '@/lib/theme-script';
 import { useIsomorphicLayoutEffect } from '@/lib/use-isomorphic-layout-effect';
 
 export type Mode = 'business' | 'dev';
@@ -27,20 +27,21 @@ interface ThemeContextValue {
 const ThemeContext = createContext<ThemeContextValue | undefined>(undefined);
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  // The static HTML is always rendered in "business" mode. If the visitor saved
-  // "dev", the script in app/layout.tsx has already applied the dev palette and
+  // The static HTML is always rendered in DEFAULT_MODE. If the visitor saved the
+  // other mode, the script in app/layout.tsx has already applied its palette and
   // hidden the page content; the effect below swaps the content before paint.
-  const [mode, setModeState] = useState<Mode>('business');
+  const [mode, setModeState] = useState<Mode>(DEFAULT_MODE);
   const [restored, setRestored] = useState(false);
 
   useIsomorphicLayoutEffect(() => {
     const root = document.documentElement;
     // Read storage rather than data-theme: if hydration fails, React re-renders
-    // <html> and resets the attribute to "business".
+    // <html> and resets the attribute to DEFAULT_MODE.
     try {
-      if (window.localStorage.getItem(MODE_STORAGE_KEY) === 'dev') {
-        root.setAttribute('data-theme', 'dev');
-        setModeState('dev');
+      const saved = window.localStorage.getItem(MODE_STORAGE_KEY);
+      if ((saved === 'business' || saved === 'dev') && saved !== DEFAULT_MODE) {
+        root.setAttribute('data-theme', saved);
+        setModeState(saved);
         setRestored(true);
       }
     } catch {
@@ -68,7 +69,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     <ThemeContext.Provider
       value={{ isDevMode: mode === 'dev', mode, toggleMode, setMode }}
     >
-      {/* Remount on restore so the business content doesn't play its exit animation. */}
+      {/* Remount on restore so the default content doesn't play its exit animation. */}
       <Fragment key={restored ? 'restored' : 'initial'}>{children}</Fragment>
     </ThemeContext.Provider>
   );

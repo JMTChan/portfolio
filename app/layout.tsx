@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import localFont from 'next/font/local';
 import { ThemeProvider } from '@/context/ThemeProvider';
 import { BASE_PATH, SITE_ORIGIN } from '@/lib/portfolio-data';
-import { themeScript } from '@/lib/theme-script';
+import { DEFAULT_MODE, themeScript } from '@/lib/theme-script';
 import './globals.css';
 
 // Fonts are bundled so builds never depend on Google Fonts being reachable.
@@ -29,15 +29,15 @@ const jetbrains = localFont({
   display: 'swap',
 });
 
-const title = 'Jasper Marc Chan — Wix Designer · Velo Developer · Full-Stack Web Developer';
+const title = 'Jasper Marc Chan — Full-Stack Web Developer · Next.js · Wix & Velo';
 const description =
-  'Jasper Marc Chan — Wix Designer, Velo Developer, and AI-Assisted Full-Stack Web Developer based in Davao City, Philippines.';
+  'AI-assisted full-stack web developer in Davao City, Philippines. I build custom marketplaces, directories, and online stores with Next.js and TypeScript, plus Wix Studio and Velo sites.';
 const siteUrl = `${SITE_ORIGIN}${BASE_PATH}/`;
 const previewImage = {
   url: `${siteUrl}og-image.png`,
   width: 1200,
   height: 630,
-  alt: 'Jasper Marc Chan — Wix Designer, Velo Developer & Full-Stack Web Developer',
+  alt: 'Jasper Marc Chan — Full-Stack Web Developer. Custom marketplaces, directories and online stores.',
 };
 
 export const metadata: Metadata = {
@@ -62,12 +62,12 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    // data-theme seeds the "business" palette for the static-export server pass;
-    // themeScript switches it to a saved "dev" preference before the first paint,
-    // which is why the hydration warning is suppressed on this element.
+    // data-theme seeds the default palette for the static-export server pass;
+    // themeScript switches it to a saved choice before the first paint, which is
+    // why the hydration warning is suppressed on this element.
     <html
       lang="en"
-      data-theme="business"
+      data-theme={DEFAULT_MODE}
       suppressHydrationWarning
       className={`${fraunces.variable} ${outfit.variable} ${jetbrains.variable}`}
     >
