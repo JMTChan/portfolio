@@ -29,15 +29,15 @@ const jetbrains = localFont({
   display: 'swap',
 });
 
-const title = 'Jasper Marc Chan — Full-Stack Web Developer · Next.js · Wix & Velo';
+const title = 'Jasper Marc Chan — Full-Stack Web Developer · Next.js · Wix';
 const description =
-  'AI-assisted full-stack web developer in Davao City, Philippines. I build custom marketplaces, directories, and online stores with Next.js and TypeScript, plus Wix Studio and Velo sites.';
+  'AI-assisted full-stack web developer in Davao City, Philippines. I build custom web apps that businesses run on with Next.js and TypeScript, plus professional Wix websites.';
 const siteUrl = `${SITE_ORIGIN}${BASE_PATH}/`;
 const previewImage = {
   url: `${siteUrl}og-image.png`,
   width: 1200,
   height: 630,
-  alt: 'Jasper Marc Chan — Full-Stack Web Developer. Custom marketplaces, directories and online stores.',
+  alt: 'Jasper Marc Chan — Full-Stack Web Developer. Custom web apps that businesses run on.',
 };
 
 export const metadata: Metadata = {

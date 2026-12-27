@@ -8,8 +8,8 @@ import Typewriter from './Typewriter';
 import WordReveal from './WordReveal';
 
 const STACK: [string, string][] = [
-  ['cms', 'Wix Studio'],
-  ['code', 'Velo + TypeScript'],
+  ['cms', 'Wix Classic'],
+  ['code', 'TypeScript + Velo'],
   ['app', 'Next.js'],
   ['database', 'Postgres · Neon'],
   ['payments', 'Stripe Connect'],

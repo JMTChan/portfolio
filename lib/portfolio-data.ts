@@ -32,11 +32,14 @@ export interface Project {
   title: string;
   year: number;
   track: Mode;
+  /** false moves the project down to the "Other projects" group */
   featured: boolean;
   category: string;
   blurb: string;
   tags: string[];
   url: string | null;
+  /** shown in place of the link when `url` is null */
+  linkNote?: string;
   image: string | null;
 }
 
@@ -97,37 +100,37 @@ export const portfolio: PortfolioData = {
 
   content: {
     business: {
-      role: 'Wix Website Designer & Wix Studio Developer',
+      role: 'Wix Website Designer & Developer',
       headline: 'Websites that quietly do their job well.',
       heroType: 'Designed end to end.',
-      tagline: 'Wix · Velo · Client work',
+      tagline: 'Wix Classic · Client work',
       kicker: 'Available for new projects',
-      lede: 'I design and develop custom Wix and Wix Studio sites for businesses, legal practices, and political campaigns, responsive, CMS-driven, and built to convert.',
-      skills: ['Wix Studio', 'Velo', 'CMS Collections', 'Jotform Automation', 'SEO Optimization'],
+      lede: 'I design and develop custom Wix websites for businesses, legal practices, and political campaigns, responsive, CMS-driven, and built to convert.',
+      skills: ['Wix Classic', 'Wix Studio', 'Velo', 'CMS Collections', 'Jotform Automation', 'SEO Optimization'],
       about: [
         'I build the kind of websites that quietly do their job well, fast, responsive, and built with intention rather than decoration.',
-        'Over 5 years of client work, I have designed and developed custom sites using Wix Classic, Wix Studio, and Velo, from business and CMS-driven platforms to legal practice sites and political campaign pages.',
+        'Over 5 years of client work, I have designed and developed custom sites mainly on Wix Classic, with Wix Studio and Velo when a project calls for them, from business and CMS-driven platforms to legal practice sites and political campaign pages.',
         'Most of my work comes from returning clients, which I take as the best signal I am doing something right.',
       ],
       emphasisGroup: 'Wix Ecosystem',
       projectsTitle: 'Selected Work',
-      projectsSub: 'Client builds across Wix, Studio & Velo',
+      projectsSub: 'Client builds on Wix Classic & Wix Studio',
       contactHeadline: 'Have a project in mind?',
       contactLede:
-        'Whether you need a Wix site built from scratch or a Velo developer to add custom functionality, I would love to hear about it.',
+        'Whether you need a Wix site built from scratch, a redesign, or custom functionality added, I would love to hear about it.',
     },
     dev: {
       role: 'AI-Assisted Full-Stack Engineer',
-      headline: 'I build marketplaces and online stores for local businesses.',
+      headline: 'I build custom web apps that businesses run on.',
       heroType: 'Shipped end to end.',
       tagline: 'Next.js · TypeScript · Full-stack',
       kicker: 'Open to contract & full-time roles',
-      lede: 'I ship full-stack apps with an AI-assisted workflow, typed React frontends, Postgres-backed APIs, payment rails, and edge storage, deployed without ceremony.',
+      lede: 'Marketplaces, online stores, directories, and whatever your business needs next. I design, build, and launch them with Next.js, TypeScript, and an AI-assisted workflow.',
       skills: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Prisma', 'Neon Postgres', 'Stripe Connect', 'Cloudflare R2'],
       about: [
         'I build full-stack web applications with an AI-assisted workflow, typed end to end, deployed to the edge, and shipped fast without cutting corners on craft.',
         'My current focus is Next.js and TypeScript on the frontend, Prisma and Neon Postgres for data, Stripe Connect for payments, and Cloudflare R2 for storage. I lean on tools like Claude Code to move quickly through complex features.',
-        'The foundation is 5 years of client work, much of it on Wix Studio and Velo. That product instinct, shipping for real users and returning clients, carries directly into the systems I build now.',
+        'The foundation is 5 years of client work, most of it on Wix Classic. That product instinct, shipping for real users and returning clients, carries directly into the systems I build now.',
       ],
       emphasisGroup: 'Modern Web',
       projectsTitle: 'Shipped Systems',
@@ -141,7 +144,7 @@ export const portfolio: PortfolioData = {
   skillGroups: [
     {
       label: 'Wix Ecosystem',
-      items: ['Wix Studio', 'Wix Classic', 'Velo by Wix', 'Dynamic Pages', 'CMS Collections', 'Custom Functionality'],
+      items: ['Wix Classic', 'Wix Studio', 'Velo by Wix', 'Dynamic Pages', 'CMS Collections', 'Custom Functionality'],
     },
     {
       label: 'Modern Web',
@@ -163,7 +166,7 @@ export const portfolio: PortfolioData = {
       role: 'Wix Website Designer & Full-Stack Web Developer',
       periods: ['Apr 2023 – Nov 2023', 'May 2025 – Present'],
       bullets: [
-        'Designed and developed custom Wix websites using Wix Classic and Velo.',
+        'Designed and developed custom Wix Classic websites, including zellner.realestate with a Velo property search, phpc.biz, and urbanfuelco.com.',
         'Built ilovefdl.com, a multi-vendor marketplace, community newspaper, and business directory for Fond du Lac, Wisconsin, as an AI-assisted Next.js app using Claude Code, TypeScript, Tailwind, Prisma, Neon Postgres, Stripe Connect, Cloudflare R2, and Vercel.',
         'Built loveyoulocal.com, a coffee store with subscriptions and an affiliate program, and buylocalwisconsin.com, a statewide multi-vendor marketplace, with Next.js, TypeScript, Prisma, and Stripe.',
         'Maintained and updated existing client websites for performance, responsiveness, and scalability.',
@@ -175,7 +178,7 @@ export const portfolio: PortfolioData = {
       periods: ['Jan 2024 – Dec 2024', 'Jun 2025 – May 2026'],
       bullets: [
         'Designed and developed custom Wix and Wix Studio sites for legal and political campaign projects.',
-        'Built and maintained DanielsForUS.com and sholdondaniels.com using Wix Studio with responsive layouts and modern UI/UX.',
+        'Built and maintained DanielsForUS.com and the original sholdondaniels.com using Wix Studio with responsive layouts and modern UI/UX.',
         'Implemented custom functionality and optimized performance for client engagement and accessibility.',
         'Provided maintenance, updates, and technical support.',
       ],
@@ -185,7 +188,7 @@ export const portfolio: PortfolioData = {
       role: 'Wix Website Designer & Velo Developer',
       periods: ['Jul 2021 – Mar 2023'],
       bullets: [
-        'Designed and developed responsive business websites using Wix and Velo, including achievegreatness.co.',
+        'Designed and developed responsive business websites on Wix Classic, including achievegreatness.co, with Velo for custom features.',
         'Created custom layouts, CMS-driven pages, and interactive features tailored to client requirements.',
         'Maintained and optimized websites for performance, security, and UX.',
         'Collaborated directly with clients to deliver scalable, visually engaging web solutions.',
@@ -247,11 +250,50 @@ export const portfolio: PortfolioData = {
       image: '/assets/buylocalwisconsin.webp',
     },
     {
+      slug: 'zellner-real-estate',
+      title: 'Zellner Real Estate',
+      year: 2026,
+      track: 'business',
+      featured: true,
+      category: 'Wix Classic · Real estate · 2026',
+      blurb:
+        'Website for a full-service brokerage in Fond du Lac, Wisconsin, with agent profiles, service pages, and a Velo-powered property search using local MLS listings.',
+      tags: ['Wix Classic', 'Velo', 'MLS Search'],
+      url: 'https://www.zellner.realestate/',
+      image: '/assets/zellner.webp',
+    },
+    {
+      slug: 'premier-home-property-concierge',
+      title: 'Premier Home & Property Concierge',
+      year: 2026,
+      track: 'business',
+      featured: true,
+      category: 'Wix Classic · Property services · 2026',
+      blurb:
+        'Website for a property management and home concierge company in Idaho, with dedicated pages for each service and every city it covers.',
+      tags: ['Wix Classic', 'Responsive', 'SEO'],
+      url: 'https://www.phpc.biz/',
+      image: '/assets/premierconcierge.webp',
+    },
+    {
+      slug: 'urban-fuel',
+      title: 'Urban Fuel & Co',
+      year: 2025,
+      track: 'business',
+      featured: true,
+      category: 'Wix Classic · Coffee shop · 2025',
+      blurb:
+        'Website for a coffee shop in Fond du Lac, Wisconsin, with an online menu, private venue details, and quick ways to call and reserve a table.',
+      tags: ['Wix Classic', 'Responsive', 'UI/UX'],
+      url: 'https://www.urbanfuelco.com/',
+      image: '/assets/urbanfuel.webp',
+    },
+    {
       slug: 'daniels-for-us',
       title: 'Daniels For US',
       year: 2024,
       track: 'business',
-      featured: true,
+      featured: false,
       category: 'Wix Studio · Political · 2024',
       blurb:
         'Political campaign website for Attorney Sholdon Daniels, built on Wix Studio with responsive layouts, modern UI/UX, and custom functionality for engagement and accessibility.',
@@ -264,12 +306,13 @@ export const portfolio: PortfolioData = {
       title: 'Sholdon Daniels, PLLC',
       year: 2024,
       track: 'business',
-      featured: true,
+      featured: false,
       category: 'Wix Studio · Legal · 2024',
       blurb:
         'Professional legal practice website with modern UI/UX, responsive design, and a clear client-facing communication structure. Built and maintained on Wix Studio.',
       tags: ['Wix Studio', 'Velo', 'SEO', 'UI/UX'],
-      url: 'https://sholdondaniels.com',
+      url: null,
+      linkNote: 'Site has since been redesigned',
       image: '/assets/sholdondaniels.webp',
     },
     {
@@ -278,10 +321,10 @@ export const portfolio: PortfolioData = {
       year: 2025,
       track: 'business',
       featured: true,
-      category: 'Wix · Jotform · 2025',
+      category: 'Wix Classic · Jotform · 2025',
       blurb:
-        'Replaced PDF-based application workflows with a custom Jotform solution integrated into a Wix website — streamlining the application process and improving accessibility.',
-      tags: ['Wix', 'Jotform', 'Automation'],
+        'Replaced PDF-based application workflows with a custom Jotform solution integrated into a Wix Classic website — streamlining the application process and improving accessibility.',
+      tags: ['Wix Classic', 'Jotform', 'Automation'],
       url: 'https://humanitasholdings.com',
       image: '/assets/humanitasholding.webp',
     },
@@ -295,7 +338,8 @@ export const portfolio: PortfolioData = {
       blurb:
         'Responsive business website built on Wix Studio with modern layouts, responsive sections, and an SEO-focused structure.',
       tags: ['Wix Studio', 'Responsive', 'SEO'],
-      url: 'https://ancillaco.com',
+      url: null,
+      linkNote: 'Site has since been redesigned',
       image: '/assets/ancillaco.webp',
     },
     {
@@ -303,11 +347,11 @@ export const portfolio: PortfolioData = {
       title: 'Achieve Greatness',
       year: 2021,
       track: 'business',
-      featured: false,
-      category: 'Wix · Velo · Business · 2021',
+      featured: true,
+      category: 'Wix Classic · Business · 2021',
       blurb:
-        'Responsive business website built with Wix and Velo — custom layouts, CMS-driven pages, and interactive features tailored to client requirements.',
-      tags: ['Wix', 'Velo', 'CMS'],
+        'Responsive business website built on Wix Classic with Velo — custom layouts, CMS-driven pages, and interactive features tailored to client requirements.',
+      tags: ['Wix Classic', 'Velo', 'CMS'],
       url: 'https://achievegreatness.co',
       image: '/assets/achievegreatness.webp',
     },
@@ -332,7 +376,7 @@ export const portfolio: PortfolioData = {
   ],
 
   marquee: [
-    'Wix Studio', 'Velo', 'Next.js', 'TypeScript', 'Tailwind', 'Prisma',
+    'Wix Classic', 'Wix Studio', 'Next.js', 'TypeScript', 'Tailwind', 'Prisma',
     'PostgreSQL', 'Stripe Connect', 'Cloudflare R2', 'Vercel', 'AI-Assisted', 'SEO',
   ],
 };
@@ -343,7 +387,10 @@ export const portfolio: PortfolioData = {
 
 export const getContent = (mode: Mode): ModeContent => portfolio.content[mode];
 
-export const getProjects = (mode: Mode, featuredOnly = false): Project[] =>
-  portfolio.projects.filter(
-    (p) => p.track === mode && (!featuredOnly || p.featured),
-  );
+export const getProjects = (mode: Mode): { featured: Project[]; other: Project[] } => {
+  const projects = portfolio.projects.filter((p) => p.track === mode);
+  return {
+    featured: projects.filter((p) => p.featured),
+    other: projects.filter((p) => !p.featured),
+  };
+};

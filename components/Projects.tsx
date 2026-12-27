@@ -10,7 +10,7 @@ import WorkGrid from './WorkGrid';
 export default function Projects() {
   const { mode } = useTheme();
   const c = getContent(mode);
-  const projects = getProjects(mode);
+  const { featured, other } = getProjects(mode);
 
   return (
     <section id="projects" className="mx-auto w-full max-w-wrap scroll-mt-24 px-6 py-24 sm:px-8">
@@ -26,7 +26,16 @@ export default function Projects() {
           exit={{ opacity: 0, y: -12 }}
           transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
         >
-          <WorkGrid items={projects} kind="work" />
+          <WorkGrid items={featured} kind="work" />
+
+          {other.length > 0 && (
+            <div className="mt-16">
+              <h3 className="mb-6 font-serif text-2xl font-semibold tracking-tight text-foreground">
+                Other projects
+              </h3>
+              <WorkGrid items={other} kind="work" />
+            </div>
+          )}
         </motion.div>
       </AnimatePresence>
     </section>

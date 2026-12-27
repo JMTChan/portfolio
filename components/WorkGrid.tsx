@@ -63,7 +63,7 @@ function LinkRow({ project, kind }: { project: Project; kind: Kind }) {
   }
   return (
     <span className="inline-flex items-center gap-1.5 text-sm font-medium text-subtle">
-      {kind === 'hobby' ? 'Work in progress' : 'Private repository'}
+      {project.linkNote ?? (kind === 'hobby' ? 'Work in progress' : 'Private repository')}
     </span>
   );
 }

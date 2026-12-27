@@ -13,7 +13,7 @@ export default function About() {
   const facts: [string, string][] = [
     ['Based in', 'Davao City, PH'],
     ['Working with', 'Clients worldwide'],
-    ['Specialty', mode === 'dev' ? 'Next.js · TypeScript' : 'Wix · Velo · Studio'],
+    ['Specialty', mode === 'dev' ? 'Next.js · TypeScript' : 'Wix Classic · Studio · Velo'],
     ['Status', 'Open to work'],
   ];
 
