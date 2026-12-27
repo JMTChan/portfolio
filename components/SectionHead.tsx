@@ -2,11 +2,11 @@
 
 import { AnimatePresence, motion } from 'framer-motion';
 import { useTheme } from '@/context/ThemeProvider';
+import { sectionNumber, type SectionId } from '@/lib/sections';
 
 interface SectionHeadProps {
-  index: string;
+  id: SectionId;
   title: string;
-  slug: string; // kept for API compatibility; no longer rendered as a path
   sub: string;
 }
 
@@ -16,8 +16,9 @@ interface SectionHeadProps {
  *  - dev:      compact accent index + serif title with a thin accent rule
  * Both share the serif display face so the site reads as one designer's hand.
  */
-export default function SectionHead({ index, title, sub }: SectionHeadProps) {
+export default function SectionHead({ id, title, sub }: SectionHeadProps) {
   const { mode } = useTheme();
+  const index = sectionNumber(mode, id);
 
   return (
     <div className="mb-10 border-b border-border-strong pb-5">

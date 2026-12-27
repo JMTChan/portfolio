@@ -56,6 +56,11 @@ export interface SkillGroup {
   items: string[];
 }
 
+export interface Service {
+  title: string;
+  text: string;
+}
+
 export interface Identity {
   name: string;
   shortName: string;
@@ -72,6 +77,9 @@ export interface PortfolioData {
   identity: Identity;
   content: Record<Mode, ModeContent>;
   skillGroups: SkillGroup[];
+  /** business mode only */
+  services: Service[];
+  serviceTools: string[];
   experience: ExperienceItem[];
   projects: Project[];
   /** dev-side personal/hobby builds — separate from client/professional work */
@@ -160,6 +168,26 @@ export const portfolio: PortfolioData = {
     },
   ],
 
+  services: [
+    {
+      title: 'New Wix websites',
+      text: 'Custom sites designed and built from scratch, ready for desktop and mobile.',
+    },
+    {
+      title: 'Redesigns',
+      text: 'A fresh look and clearer structure for the site you already have.',
+    },
+    {
+      title: 'Custom features with Velo',
+      text: "Property search, custom logic, and other tools Wix doesn't include by default.",
+    },
+    {
+      title: 'Maintenance and updates',
+      text: 'Content changes, fixes, and ongoing support after launch.',
+    },
+  ],
+  serviceTools: ['Wix Classic', 'Wix Studio', 'Velo', 'CMS', 'Jotform'],
+
   experience: [
     {
       company: 'Simply Fast Websites',
@@ -185,7 +213,7 @@ export const portfolio: PortfolioData = {
       role: 'Wix Website Designer & Velo Developer',
       periods: ['Jul 2021 – Mar 2023'],
       bullets: [
-        'Designed and developed responsive business websites on Wix Classic, including achievegreatness.co, with Velo for custom features.',
+        'Designed and developed responsive business websites on Wix Classic, including achievegreatness.co, and added custom Velo features on other client projects.',
         'Created custom layouts, CMS-driven pages, and interactive features tailored to client requirements.',
       ],
     },
@@ -286,7 +314,7 @@ export const portfolio: PortfolioData = {
       category: 'Wix Studio · Political · 2024',
       blurb:
         'Political campaign website for Attorney Sholdon Daniels, built on Wix Studio with responsive layouts, modern UI/UX, and custom functionality for engagement and accessibility.',
-      tags: ['Wix Studio', 'Velo', 'Responsive', 'UI/UX'],
+      tags: ['Wix Studio', 'Responsive', 'UI/UX'],
       url: 'https://danielsforus.com',
       image: '/assets/danielsforus.webp',
     },
@@ -298,7 +326,7 @@ export const portfolio: PortfolioData = {
       category: 'Wix Studio · Legal · 2024',
       blurb:
         'Professional legal practice website with modern UI/UX, responsive design, and a clear client-facing communication structure. Built and maintained on Wix Studio.',
-      tags: ['Wix Studio', 'Velo', 'SEO', 'UI/UX'],
+      tags: ['Wix Studio', 'SEO', 'UI/UX'],
       url: null,
       linkNote: 'Site has since been redesigned',
       image: '/assets/sholdondaniels.webp',
@@ -307,7 +335,7 @@ export const portfolio: PortfolioData = {
       slug: 'humanitas-staffing',
       title: 'Humanitas Staffing',
       track: 'business',
-      featured: true,
+      featured: false,
       category: 'Wix Classic · Jotform · 2025',
       blurb:
         'Replaced PDF-based application workflows with a custom Jotform solution integrated into a Wix Classic website — streamlining the application process and improving accessibility.',
@@ -335,8 +363,8 @@ export const portfolio: PortfolioData = {
       featured: true,
       category: 'Wix Classic · Business · 2021',
       blurb:
-        'Responsive business website built on Wix Classic with Velo — custom layouts, CMS-driven pages, and interactive features tailored to client requirements.',
-      tags: ['Wix Classic', 'Velo', 'CMS'],
+        "Responsive business website built on Wix Classic, with custom layouts tailored to the client's brand.",
+      tags: ['Wix Classic', 'Responsive', 'UI/UX'],
       url: 'https://achievegreatness.co',
       image: '/assets/achievegreatness.webp',
     },

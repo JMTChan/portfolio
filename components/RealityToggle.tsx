@@ -1,16 +1,17 @@
 'use client';
 
+import Link from 'next/link';
 import { Briefcase, Code2 } from 'lucide-react';
 import { useTheme } from '@/context/ThemeProvider';
+import { MODE_PATHS } from '@/lib/theme-script';
 
 export default function RealityToggle() {
-  const { isDevMode, toggleMode } = useTheme();
+  const { isDevMode } = useTheme();
 
   return (
-    <button
-      type="button"
-      onClick={toggleMode}
-      aria-pressed={isDevMode}
+    <Link
+      href={MODE_PATHS[isDevMode ? 'business' : 'dev']}
+      scroll={false}
       aria-label={`Switch to ${isDevMode ? 'business' : 'dev'} mode`}
       title="Toggle reality"
       className="group inline-flex items-center gap-2.5 rounded border border-border-strong bg-surface px-3 py-1.5 text-sm font-medium text-foreground transition-colors duration-300 ease-editorial hover:border-accent"
@@ -40,6 +41,6 @@ export default function RealityToggle() {
       <span className="font-mono text-xs uppercase tracking-wider text-subtle sm:hidden">
         {isDevMode ? 'dev' : 'biz'}
       </span>
-    </button>
+    </Link>
   );
 }

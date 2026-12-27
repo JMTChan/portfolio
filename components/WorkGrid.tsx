@@ -132,15 +132,20 @@ export default function WorkGrid({
   items,
   kind = 'work',
   lead: wantLead = false,
+  compact = false,
 }: {
   items: Project[];
   kind?: Kind;
   /** show the first item as a large feature card */
   lead?: boolean;
+  /** smaller cards, up to four in a row, with no feature card */
+  compact?: boolean;
 }) {
   if (items.length === 0) return null;
 
-  const { lead, grid } = layoutFor(items.length, wantLead);
+  const { lead, grid } = compact
+    ? { lead: false, grid: 'sm:grid-cols-2 lg:grid-cols-4' }
+    : layoutFor(items.length, wantLead);
   const leadItem = lead ? items[0] : null;
   const rest = lead ? items.slice(1) : items;
 

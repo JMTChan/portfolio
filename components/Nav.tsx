@@ -5,19 +5,16 @@ import { motion, useScroll, useMotionValueEvent, AnimatePresence } from 'framer-
 import { Menu, X } from 'lucide-react';
 import { useTheme } from '@/context/ThemeProvider';
 import { portfolio, getContent } from '@/lib/portfolio-data';
+import { NAV_LABELS, SECTIONS } from '@/lib/sections';
 import RealityToggle from './RealityToggle';
-
-const LINKS = [
-  ['Work', '#projects'],
-  ['About', '#about'],
-  ['Experience', '#experience'],
-  ['Skills', '#skills'],
-  ['Contact', '#contact'],
-] as const;
 
 export default function Nav() {
   const { mode } = useTheme();
   const content = getContent(mode);
+  const links = SECTIONS[mode].flatMap((id) => {
+    const label = NAV_LABELS[id];
+    return label ? [[label, `#${id}`]] : [];
+  });
   const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -90,7 +87,7 @@ export default function Nav() {
         </a>
 
         <div className="hidden items-center gap-4 md:flex lg:gap-7">
-          {LINKS.map(([label, href]) => (
+          {links.map(([label, href]) => (
             <a
               key={href}
               href={href}
@@ -129,7 +126,7 @@ export default function Nav() {
             className="overflow-hidden border-t border-border md:hidden"
           >
             <div className="mx-auto flex max-w-wrap flex-col gap-1 px-6 py-3">
-              {LINKS.map(([label, href]) => (
+              {links.map(([label, href]) => (
                 <a
                   key={href}
                   href={href}

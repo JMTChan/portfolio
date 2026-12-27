@@ -15,7 +15,7 @@ export default function Projects() {
   return (
     <section id="projects" className="mx-auto w-full max-w-wrap scroll-mt-24 px-6 py-12 sm:px-8 sm:py-16">
       <Reveal>
-        <SectionHead index="01" title={c.projectsTitle} slug="work" sub={c.projectsSub} />
+        <SectionHead id="projects" title={c.projectsTitle} sub={c.projectsSub} />
       </Reveal>
 
       <AnimatePresence mode="wait">
@@ -33,7 +33,7 @@ export default function Projects() {
               <h3 className="mb-6 font-serif text-2xl font-semibold tracking-tight text-foreground">
                 Other projects
               </h3>
-              <WorkGrid items={other} kind="work" />
+              <WorkGrid items={other} kind="work" compact />
             </div>
           )}
         </motion.div>

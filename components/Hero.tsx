@@ -1,9 +1,9 @@
 'use client';
 
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, FileText } from 'lucide-react';
 import { useTheme } from '@/context/ThemeProvider';
-import { BASE_PATH, getContent, getProjects } from '@/lib/portfolio-data';
+import { BASE_PATH, getContent, getProjects, portfolio } from '@/lib/portfolio-data';
 import Typewriter from './Typewriter';
 import WordReveal from './WordReveal';
 
@@ -79,6 +79,15 @@ export default function Hero() {
                   className="inline-flex items-center gap-2 rounded border border-border-strong px-5 py-3 text-sm font-medium text-foreground transition-colors duration-300 ease-editorial hover:border-accent hover:text-accent"
                 >
                   Get in touch
+                </a>
+                <a
+                  href={portfolio.identity.resumeUrl[mode]}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-2 py-3 text-sm font-medium text-muted transition-colors duration-300 ease-editorial hover:text-accent"
+                >
+                  <FileText className="h-4 w-4" />
+                  View resume
                 </a>
               </div>
             </motion.div>

@@ -8,12 +8,9 @@ import SectionHead from './SectionHead';
 import Reveal from './Reveal';
 
 export default function Contact() {
-  const { mode, isDevMode } = useTheme();
+  const { mode } = useTheme();
   const c = getContent(mode);
   const id = portfolio.identity;
-
-  // Dev mode adds the Hobbies section (05), so Contact becomes 06 there.
-  const index = isDevMode ? '06' : '05';
 
   const rows = [
     { icon: Mail, label: 'Email', value: id.email, href: `mailto:${id.email}` },
@@ -27,7 +24,7 @@ export default function Contact() {
   return (
     <section id="contact" className="mx-auto w-full max-w-wrap scroll-mt-24 px-6 py-12 sm:px-8 sm:py-16">
       <Reveal>
-        <SectionHead index={index} title="Contact" slug="contact" sub="Open to work · worldwide" />
+        <SectionHead id="contact" title="Contact" sub="Open to work · worldwide" />
       </Reveal>
 
       <div className="grid gap-12 md:grid-cols-2 md:gap-16">

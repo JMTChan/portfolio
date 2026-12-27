@@ -13,9 +13,8 @@ export default function Skills() {
     <section id="skills" className="mx-auto w-full max-w-wrap scroll-mt-24 px-6 py-12 sm:px-8 sm:py-16">
       <Reveal>
         <SectionHead
-          index="04"
+          id="skills"
           title="Skills & Stack"
-          slug="skills"
           sub="Two ecosystems, one consistent craft"
         />
       </Reveal>

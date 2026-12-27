@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 import localFont from 'next/font/local';
 import { ThemeProvider } from '@/context/ThemeProvider';
-import { BASE_PATH, SITE_ORIGIN } from '@/lib/portfolio-data';
-import { DEFAULT_MODE, themeScript } from '@/lib/theme-script';
+import { SITE_ORIGIN } from '@/lib/portfolio-data';
+import { themeScript } from '@/lib/theme-script';
 import './globals.css';
 
 // Fonts are bundled so builds never depend on Google Fonts being reachable.
@@ -29,45 +29,18 @@ const jetbrains = localFont({
   display: 'swap',
 });
 
-const title = 'Jasper Marc Chan — Full-Stack Web Developer · Next.js · Wix';
-const description =
-  'AI-assisted full-stack web developer in Davao City, Philippines. I build custom web apps that businesses run on with Next.js and TypeScript, plus professional Wix websites.';
-const siteUrl = `${SITE_ORIGIN}${BASE_PATH}/`;
-const previewImage = {
-  url: `${siteUrl}og-image.png`,
-  width: 1200,
-  height: 630,
-  alt: 'Jasper Marc Chan — Full-Stack Web Developer. Custom web apps that businesses run on.',
-};
-
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_ORIGIN),
-  title,
-  description,
-  openGraph: {
-    type: 'website',
-    url: siteUrl,
-    siteName: 'Jasper Marc Chan',
-    title,
-    description,
-    images: [previewImage],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title,
-    description,
-    images: [previewImage],
-  },
+  title: 'Jasper Marc Chan',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    // data-theme seeds the default palette for the static-export server pass;
-    // themeScript switches it to a saved choice before the first paint, which is
-    // why the hydration warning is suppressed on this element.
+    // data-theme seeds the dev palette; themeScript switches it for /wix/ before
+    // the first paint, which is why the hydration warning is suppressed here.
     <html
       lang="en"
-      data-theme={DEFAULT_MODE}
+      data-theme="dev"
       suppressHydrationWarning
       className={`${fraunces.variable} ${outfit.variable} ${jetbrains.variable}`}
     >

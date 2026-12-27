@@ -1,18 +1,15 @@
 import type { Mode } from '@/context/ThemeProvider';
 
-/** The mode baked into the static HTML, shown to anyone without a saved choice. */
-export const DEFAULT_MODE: Mode = 'dev';
+/** Each mode has its own address: "/" is dev, "/wix/" is business. */
+export const MODE_PATHS: Record<Mode, string> = { dev: '/', business: '/wix/' };
+
+/** `pathname` excludes the base path, as returned by usePathname(). */
+export const modeFromPath = (pathname: string): Mode =>
+  /^\/wix\/?$/.test(pathname) ? 'business' : 'dev';
 
 /**
- * Where a visitor's choice is saved. The original 'portfolio-mode' key was
- * written on every visit, even when nobody touched the toggle, so it is ignored.
+ * Runs inline in <head>, before the first paint. Both pages share one root
+ * layout, whose HTML always carries the dev palette, so this applies the
+ * business palette when the page is opened at /wix/.
  */
-export const MODE_STORAGE_KEY = 'portfolio-mode-choice';
-
-/**
- * Runs inline in <head>, before the first paint. For visitors who saved the
- * non-default mode it applies that palette and hides the content (see
- * `data-restoring` in globals.css) until ThemeProvider swaps in the right text.
- * The timeout reveals the page anyway if the app's JavaScript fails to load.
- */
-export const themeScript = `try{var m=localStorage.getItem('${MODE_STORAGE_KEY}');if((m==='business'||m==='dev')&&m!=='${DEFAULT_MODE}'){var r=document.documentElement;r.setAttribute('data-theme',m);r.setAttribute('data-restoring','');setTimeout(function(){r.removeAttribute('data-restoring')},3000)}}catch(e){}`;
+export const themeScript = `if(/\\/wix\\/?$/.test(location.pathname))document.documentElement.setAttribute('data-theme','business')`;

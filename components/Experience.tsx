@@ -11,7 +11,7 @@ export default function Experience() {
   return (
     <section id="experience" className="mx-auto w-full max-w-wrap scroll-mt-24 px-6 py-12 sm:px-8 sm:py-16">
       <Reveal>
-        <SectionHead index="03" title="Experience" slug="experience" sub="Where the work has been" />
+        <SectionHead id="experience" title="Experience" sub="Where the work has been" />
       </Reveal>
 
       <div className="-mt-10">
