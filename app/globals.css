@@ -7,36 +7,36 @@
   `rgb(var(--x) / <alpha-value>)` can apply opacity. The active palette is
   chosen by `data-theme` on <html>.
 
-  - business : warm editorial "paper" identity (ink-blue accent)
-  - dev      : a refined dark editor palette (soft azure accent)
+  - business : white with cool light grays and a deep blue accent
+  - dev      : neutral charcoal with a lighter blue accent
 */
 :root,
 [data-theme='business'] {
-  --color-bg: 244 241 234;
-  --color-surface: 239 234 224;
-  --color-surface-2: 233 227 214;
-  --color-fg: 26 23 20;
-  --color-fg-muted: 74 69 64;
-  --color-fg-subtle: 102 95 87;
-  --color-border: 216 208 194;
-  --color-border-strong: 196 187 171;
+  --color-bg: 255 255 255;
+  --color-surface: 244 246 249;
+  --color-surface-2: 234 238 243;
+  --color-fg: 20 23 28;
+  --color-fg-muted: 66 72 82;
+  --color-fg-subtle: 93 100 112;
+  --color-border: 222 226 233;
+  --color-border-strong: 196 203 213;
   --color-accent: 29 78 216;
   --color-accent-strong: 15 58 168;
   --color-on-accent: 255 255 255;
 }
 
 [data-theme='dev'] {
-  --color-bg: 26 23 20;          /* #1a1714  (paper theme's ink) */
-  --color-surface: 38 34 29;     /* #26221d */
-  --color-surface-2: 48 43 37;   /* #302b25 */
-  --color-fg: 244 241 234;       /* #f4f1ea  (paper theme's paper) */
-  --color-fg-muted: 196 187 171; /* #c4bbab  warm muted */
-  --color-fg-subtle: 163 154 136;/* #a39a88  warm meta */
-  --color-border: 51 46 40;      /* #332e28 */
-  --color-border-strong: 74 67 59;/* #4a433b */
-  --color-accent: 79 124 245;    /* #4f7cf5  lifted ink-blue (sibling of business #1d4ed8) */
-  --color-accent-strong: 111 148 250;/* #6f94fa */
-  --color-on-accent: 26 23 20;   /* #1a1714 */
+  --color-bg: 24 25 28;
+  --color-surface: 33 35 39;
+  --color-surface-2: 43 45 50;
+  --color-fg: 243 244 246;
+  --color-fg-muted: 191 195 202;
+  --color-fg-subtle: 154 160 170;
+  --color-border: 46 49 54;
+  --color-border-strong: 70 74 82;
+  --color-accent: 111 148 250;
+  --color-accent-strong: 147 175 252;
+  --color-on-accent: 24 25 28;
 }
 
 @layer base {

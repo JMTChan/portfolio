@@ -70,7 +70,7 @@ export default function Nav() {
     <motion.nav
       animate={{ y: hidden ? '-110%' : '0%' }}
       transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-      className="fixed inset-x-0 top-0 z-50 border-b border-border bg-background/80 backdrop-blur-md backdrop-saturate-150"
+      className="fixed inset-x-0 top-0 z-50 border-b border-border bg-background"
     >
       <div className="mx-auto flex max-w-wrap items-center justify-between px-6 py-3.5 sm:px-8">
         <a
@@ -78,10 +78,10 @@ export default function Nav() {
           onClick={(e) => handleDesktopClick(e, '#top')}
           className="flex items-baseline gap-3"
         >
-          <span className="font-serif text-lg font-semibold tracking-tight text-foreground">
+          <span className="text-lg font-semibold tracking-tight text-foreground">
             {portfolio.identity.name}
           </span>
-          <span className="hidden font-mono text-xs uppercase tracking-[0.04em] text-subtle lg:inline">
+          <span className="hidden text-sm text-subtle lg:inline">
             {content.tagline}
           </span>
         </a>

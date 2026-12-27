@@ -7,10 +7,10 @@ export default function Footer() {
   return (
     <footer className="border-t border-border">
       <div className="mx-auto flex max-w-wrap flex-col items-start justify-between gap-4 px-6 py-8 sm:flex-row sm:items-center sm:px-8">
-        <span className="font-serif text-base font-semibold text-foreground">
+        <span className="text-base font-semibold text-foreground">
           {portfolio.identity.name}
         </span>
-        <span className="font-mono text-xs text-subtle">
+        <span className="text-sm text-subtle">
           © 2026 · Designed &amp; built by {portfolio.identity.name} · Davao City, PH
         </span>
         <a

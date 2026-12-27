@@ -3,7 +3,7 @@ import type { Mode } from '@/context/ThemeProvider';
 export type SectionId =
   | 'projects' | 'services' | 'about' | 'experience' | 'skills' | 'hobbies' | 'contact';
 
-/** Page order for each mode. Section numbers and the menu follow it. */
+/** Page order for each mode. The menu follows it. */
 export const SECTIONS: Record<Mode, SectionId[]> = {
   dev: ['projects', 'about', 'experience', 'skills', 'hobbies', 'contact'],
   business: ['projects', 'services', 'about', 'experience', 'contact'],
@@ -18,7 +18,3 @@ export const NAV_LABELS: Partial<Record<SectionId, string>> = {
   skills: 'Skills',
   contact: 'Contact',
 };
-
-/** "01", "02"… */
-export const sectionNumber = (mode: Mode, id: SectionId): string =>
-  String(SECTIONS[mode].indexOf(id) + 1).padStart(2, '0');

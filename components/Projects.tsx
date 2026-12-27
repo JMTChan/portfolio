@@ -4,7 +4,6 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { useTheme } from '@/context/ThemeProvider';
 import { getContent, getProjects } from '@/lib/portfolio-data';
 import SectionHead from './SectionHead';
-import Reveal from './Reveal';
 import WorkGrid from './WorkGrid';
 
 export default function Projects() {
@@ -14,9 +13,7 @@ export default function Projects() {
 
   return (
     <section id="projects" className="mx-auto w-full max-w-wrap scroll-mt-24 px-6 py-12 sm:px-8 sm:py-16">
-      <Reveal>
-        <SectionHead id="projects" title={c.projectsTitle} sub={c.projectsSub} />
-      </Reveal>
+      <SectionHead title={c.projectsTitle} sub={c.projectsSub} />
 
       <AnimatePresence mode="wait">
         <motion.div
@@ -30,7 +27,7 @@ export default function Projects() {
 
           {other.length > 0 && (
             <div className="mt-14">
-              <h3 className="mb-6 font-serif text-2xl font-semibold tracking-tight text-foreground">
+              <h3 className="mb-6 text-2xl font-semibold tracking-tight text-foreground">
                 Other projects
               </h3>
               <WorkGrid items={other} kind="work" compact />

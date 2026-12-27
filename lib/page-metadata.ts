@@ -16,7 +16,7 @@ const PAGES: Record<Mode, { title: string; description: string; image: string; a
     description:
       'Wix website designer and developer in Davao City, Philippines. New Wix websites, redesigns, custom Velo features, and ongoing maintenance for businesses.',
     image: 'og-wix.png',
-    alt: 'Jasper Marc Chan — Wix Website Designer & Developer. Websites that quietly do their job well.',
+    alt: 'Jasper Marc Chan — Wix Website Designer & Developer. I design and build Wix websites for businesses.',
   },
 };
 

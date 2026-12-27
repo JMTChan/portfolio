@@ -31,7 +31,7 @@ function Tags({ tags }: { tags: string[] }) {
   return (
     <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
       {tags.map((t) => (
-        <span key={t} className="font-mono text-xs text-subtle">
+        <span key={t} className="text-sm text-subtle">
           {t}
         </span>
       ))}
@@ -41,7 +41,7 @@ function Tags({ tags }: { tags: string[] }) {
 
 function Category({ children }: { children: string }) {
   return (
-    <p className="font-mono text-xs uppercase tracking-wide text-subtle">{children}</p>
+    <p className="mt-1 text-sm text-subtle">{children}</p>
   );
 }
 
@@ -84,8 +84,10 @@ function FeatureCard({ project, kind }: { project: Project; kind: Kind }) {
         )}
       </div>
       <div className="flex flex-col justify-center gap-4 p-6 md:p-8">
-        <Category>{project.category}</Category>
-        <h3 className="font-serif text-2xl font-semibold text-foreground md:text-3xl">{project.title}</h3>
+        <div>
+          <h3 className="text-2xl font-semibold text-foreground md:text-3xl">{project.title}</h3>
+          <Category>{project.category}</Category>
+        </div>
         <p className="max-w-[55ch] text-base leading-relaxed text-muted">{project.blurb}</p>
         <Tags tags={project.tags} />
         <div className="pt-1">
@@ -96,12 +98,12 @@ function FeatureCard({ project, kind }: { project: Project; kind: Kind }) {
   );
 }
 
-/* Standard stacked card used inside the responsive grid. */
+/* Screenshot with its text underneath, used inside the responsive grid. */
 function GridCard({ project, kind }: { project: Project; kind: Kind }) {
   const imgSrc = project.image ? `${BASE_PATH}${project.image}` : null;
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded border border-border bg-surface transition-colors duration-300 ease-editorial hover:border-border-strong">
-      <div className="relative aspect-[16/10] overflow-hidden">
+    <article className="group flex h-full flex-col">
+      <div className="relative aspect-[16/10] overflow-hidden rounded border border-border transition-colors duration-300 ease-editorial group-hover:border-border-strong">
         {imgSrc ? (
           <img
             src={imgSrc}
@@ -113,14 +115,14 @@ function GridCard({ project, kind }: { project: Project; kind: Kind }) {
           <Placeholder kind={kind} />
         )}
       </div>
-      <div className="flex flex-1 flex-col p-5">
+      <div className="flex flex-1 flex-col pt-4">
+        <h3 className="text-xl font-semibold text-foreground">{project.title}</h3>
         <Category>{project.category}</Category>
-        <h3 className="mt-2 font-serif text-xl font-semibold text-foreground">{project.title}</h3>
         <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">{project.blurb}</p>
-        <div className="mt-4 border-t border-border pt-4">
+        <div className="mt-3">
           <Tags tags={project.tags} />
         </div>
-        <div className="mt-4">
+        <div className="mt-3">
           <LinkRow project={project} kind={kind} />
         </div>
       </div>
@@ -150,10 +152,10 @@ export default function WorkGrid({
   const rest = lead ? items.slice(1) : items;
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-10">
       {leadItem && <FeatureCard project={leadItem} kind={kind} />}
       {rest.length > 0 && (
-        <div className={`grid grid-cols-1 gap-6 sm:auto-rows-fr ${grid}`}>
+        <div className={`grid grid-cols-1 gap-x-6 gap-y-12 ${grid}`}>
           {rest.map((p) => (
             <GridCard key={p.slug} project={p} kind={kind} />
           ))}

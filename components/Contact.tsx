@@ -5,7 +5,6 @@ import { ArrowRight, Github, Linkedin, Mail, Phone, MapPin, FileText } from 'luc
 import { useTheme } from '@/context/ThemeProvider';
 import { getContent, portfolio } from '@/lib/portfolio-data';
 import SectionHead from './SectionHead';
-import Reveal from './Reveal';
 
 export default function Contact() {
   const { mode } = useTheme();
@@ -23,9 +22,7 @@ export default function Contact() {
 
   return (
     <section id="contact" className="mx-auto w-full max-w-wrap scroll-mt-24 px-6 py-12 sm:px-8 sm:py-16">
-      <Reveal>
-        <SectionHead id="contact" title="Contact" sub="Open to work · worldwide" />
-      </Reveal>
+      <SectionHead title="Contact" sub="Open to work, worldwide" />
 
       <div className="grid gap-12 md:grid-cols-2 md:gap-16">
         <AnimatePresence mode="wait">
@@ -36,7 +33,7 @@ export default function Contact() {
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
           >
-            <h3 className="font-serif text-3xl font-semibold tracking-tight text-foreground">
+            <h3 className="text-3xl font-semibold tracking-tight text-foreground">
               {c.contactHeadline}
             </h3>
             <p className="mt-4 max-w-[46ch] text-lg leading-relaxed text-muted">{c.contactLede}</p>
@@ -50,37 +47,35 @@ export default function Contact() {
           </motion.div>
         </AnimatePresence>
 
-        <Reveal delay={0.1}>
-          <dl className="border-t border-border-strong">
-            {rows.map(({ icon: Icon, label, value, href }) => {
-              const inner = (
-                <>
-                  <dt className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-subtle">
-                    <Icon className="h-4 w-4" /> {label}
-                  </dt>
-                  <dd className="text-right text-sm font-medium text-foreground">{value}</dd>
-                </>
-              );
-              const cls =
-                'flex items-center justify-between gap-4 border-b border-border py-4 transition-[padding] duration-300 ease-editorial hover:pl-2';
-              return href ? (
-                <a
-                  key={label}
-                  href={href}
-                  target={href.startsWith('http') ? '_blank' : undefined}
-                  rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                  className={`${cls} hover:text-accent`}
-                >
-                  {inner}
-                </a>
-              ) : (
-                <div key={label} className={cls}>
-                  {inner}
-                </div>
-              );
-            })}
-          </dl>
-        </Reveal>
+        <dl className="border-t border-border-strong">
+          {rows.map(({ icon: Icon, label, value, href }) => {
+            const inner = (
+              <>
+                <dt className="flex items-center gap-2 text-sm text-subtle">
+                  <Icon className="h-4 w-4" /> {label}
+                </dt>
+                <dd className="text-right text-sm font-medium text-foreground transition-colors group-hover:text-accent">{value}</dd>
+              </>
+            );
+            const cls =
+              'flex items-center justify-between gap-4 border-b border-border py-4';
+            return href ? (
+              <a
+                key={label}
+                href={href}
+                target={href.startsWith('http') ? '_blank' : undefined}
+                rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                className={`group ${cls}`}
+              >
+                {inner}
+              </a>
+            ) : (
+              <div key={label} className={cls}>
+                {inner}
+              </div>
+            );
+          })}
+        </dl>
       </div>
     </section>
   );

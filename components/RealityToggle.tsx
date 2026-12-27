@@ -38,8 +38,8 @@ export default function RealityToggle() {
         <Briefcase className="h-4 w-4" /> Business
       </span>
       {/* compact label on mobile */}
-      <span className="font-mono text-xs uppercase tracking-wider text-subtle sm:hidden">
-        {isDevMode ? 'dev' : 'biz'}
+      <span className="text-sm text-subtle sm:hidden">
+        {isDevMode ? 'Dev' : 'Biz'}
       </span>
     </Link>
   );

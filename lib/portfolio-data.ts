@@ -13,10 +13,9 @@ export const SITE_ORIGIN = 'https://jmtchan.github.io';
 export interface ModeContent {
   role: string;
   headline: string;
-  /** short punchy phrase that types out under the headline */
-  heroType: string;
   tagline: string;
-  kicker: string;
+  /** shown after the role in the hero */
+  availability: string;
   lede: string;
   skills: string[];
   about: string[];
@@ -109,14 +108,13 @@ export const portfolio: PortfolioData = {
   content: {
     business: {
       role: 'Wix Website Designer & Developer',
-      headline: 'Websites that quietly do their job well.',
-      heroType: 'Designed end to end.',
+      headline: 'I design and build Wix websites for businesses.',
       tagline: 'Wix Classic · Client work',
-      kicker: 'Available for new projects',
-      lede: 'I design and develop custom Wix websites for businesses, legal practices, and political campaigns, responsive, CMS-driven, and built to convert.',
+      availability: 'Available for new projects',
+      lede: 'Custom, responsive sites for local businesses, legal practices, and political campaigns, with a CMS when you want to update content yourself.',
       skills: ['Wix Classic', 'Wix Studio', 'Velo', 'CMS Collections', 'Jotform Automation', 'SEO Optimization'],
       about: [
-        'I build the kind of websites that quietly do their job well, fast, responsive, and built with intention rather than decoration.',
+        'I build fast, responsive Wix websites that make it easy for customers to find what they need and get in touch.',
         'Over 5 years of client work, I have designed and developed custom sites mainly on Wix Classic, with Wix Studio and Velo when a project calls for them, from business and CMS-driven platforms to legal practice sites and political campaign pages.',
         'Most of my work comes from returning clients, which I take as the best signal I am doing something right.',
       ],
@@ -130,9 +128,8 @@ export const portfolio: PortfolioData = {
     dev: {
       role: 'AI-Assisted Full-Stack Engineer',
       headline: 'I build custom web apps that businesses run on.',
-      heroType: 'Shipped end to end.',
       tagline: 'Next.js · TypeScript · Full-stack',
-      kicker: 'Open to contract & full-time roles',
+      availability: 'Open to contract & full-time roles',
       lede: 'Marketplaces, online stores, directories, and whatever your business needs next. I design, build, and launch them with Next.js, TypeScript, and an AI-assisted workflow.',
       skills: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Prisma', 'Neon Postgres', 'Stripe Connect', 'Cloudflare R2'],
       about: [
@@ -141,8 +138,8 @@ export const portfolio: PortfolioData = {
         'The foundation is 5 years of client work, most of it on Wix Classic. That product instinct, shipping for real users and returning clients, carries directly into the systems I build now.',
       ],
       emphasisGroup: 'Modern Web',
-      projectsTitle: 'Shipped Systems',
-      projectsSub: 'Full-stack apps & engineering work',
+      projectsTitle: 'Selected Work',
+      projectsSub: 'Full-stack web apps',
       contactHeadline: 'Got something to build?',
       contactLede:
         'Whether it is a Next.js app, a payments integration, or a system that needs to scale, let us talk through it.',
@@ -338,7 +335,7 @@ export const portfolio: PortfolioData = {
       featured: false,
       category: 'Wix Classic · Jotform · 2025',
       blurb:
-        'Replaced PDF-based application workflows with a custom Jotform solution integrated into a Wix Classic website — streamlining the application process and improving accessibility.',
+        'Replaced PDF-based application workflows with a custom Jotform solution integrated into a Wix Classic website, streamlining the application process and improving accessibility.',
       tags: ['Wix Classic', 'Jotform', 'Automation'],
       url: 'https://humanitasholdings.com',
       image: '/assets/humanitasholding.webp',

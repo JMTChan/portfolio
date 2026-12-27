@@ -36,15 +36,13 @@ const config: Config = {
       },
       fontFamily: {
         // Wired up via next/font in app/layout.tsx
-        serif: ['var(--font-fraunces)', 'Georgia', 'serif'],
-        sans: ['var(--font-outfit)', 'system-ui', 'sans-serif'],
-        mono: ['var(--font-mono)', 'ui-monospace', 'monospace'],
+        sans: ['var(--font-schibsted)', 'system-ui', 'sans-serif'],
       },
       maxWidth: {
         wrap: '1240px',
       },
       borderRadius: {
-        // Print-like, barely rounded — matches the editorial source design
+        // Barely rounded
         DEFAULT: '4px',
       },
       transitionTimingFunction: {
@@ -52,20 +50,6 @@ const config: Config = {
       },
       letterSpacing: {
         tightest: '-0.025em',
-      },
-      keyframes: {
-        pulse2: {
-          '0%': { transform: 'scale(0.6)', opacity: '0.45' },
-          '80%, 100%': { transform: 'scale(2.5)', opacity: '0' },
-        },
-        blink: {
-          '0%, 50%': { opacity: '1' },
-          '51%, 100%': { opacity: '0' },
-        },
-      },
-      animation: {
-        pulse2: 'pulse2 2.6s cubic-bezier(0.16, 1, 0.3, 1) infinite',
-        blink: 'blink 1s steps(2) infinite',
       },
     },
   },
