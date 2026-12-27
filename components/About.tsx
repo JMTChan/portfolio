@@ -18,9 +18,9 @@ export default function About() {
   ];
 
   return (
-    <section id="about" className="mx-auto w-full max-w-wrap scroll-mt-24 px-6 py-24 sm:px-8">
+    <section id="about" className="mx-auto w-full max-w-wrap scroll-mt-24 px-6 py-12 sm:px-8 sm:py-16">
       <Reveal>
-        <SectionHead index="01" title="About" slug="about" sub={c.headline} />
+        <SectionHead index="02" title="About" slug="about" sub="Who I am and how I work" />
       </Reveal>
 
       <div className="grid gap-12 md:grid-cols-[1.7fr_1fr] md:gap-16">

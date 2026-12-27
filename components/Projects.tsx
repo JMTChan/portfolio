@@ -13,9 +13,9 @@ export default function Projects() {
   const { featured, other } = getProjects(mode);
 
   return (
-    <section id="projects" className="mx-auto w-full max-w-wrap scroll-mt-24 px-6 py-24 sm:px-8">
+    <section id="projects" className="mx-auto w-full max-w-wrap scroll-mt-24 px-6 py-12 sm:px-8 sm:py-16">
       <Reveal>
-        <SectionHead index="04" title={c.projectsTitle} slug="work" sub={c.projectsSub} />
+        <SectionHead index="01" title={c.projectsTitle} slug="work" sub={c.projectsSub} />
       </Reveal>
 
       <AnimatePresence mode="wait">
@@ -26,10 +26,10 @@ export default function Projects() {
           exit={{ opacity: 0, y: -12 }}
           transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
         >
-          <WorkGrid items={featured} kind="work" />
+          <WorkGrid items={featured} kind="work" lead />
 
           {other.length > 0 && (
-            <div className="mt-16">
+            <div className="mt-14">
               <h3 className="mb-6 font-serif text-2xl font-semibold tracking-tight text-foreground">
                 Other projects
               </h3>

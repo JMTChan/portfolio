@@ -30,7 +30,6 @@ export interface ModeContent {
 export interface Project {
   slug: string;
   title: string;
-  year: number;
   track: Mode;
   /** false moves the project down to the "Other projects" group */
   featured: boolean;
@@ -41,6 +40,8 @@ export interface Project {
   /** shown in place of the link when `url` is null */
   linkNote?: string;
   image: string | null;
+  /** shown in the hero when this is the mode's first featured project; defaults to `image` */
+  heroImage?: string;
 }
 
 export interface ExperienceItem {
@@ -75,7 +76,6 @@ export interface PortfolioData {
   projects: Project[];
   /** dev-side personal/hobby builds — separate from client/professional work */
   hobbies: Project[];
-  marquee: string[];
 }
 
 /* ------------------------------------------------------------------ */
@@ -167,9 +167,8 @@ export const portfolio: PortfolioData = {
       periods: ['Apr 2023 – Nov 2023', 'May 2025 – Present'],
       bullets: [
         'Designed and developed custom Wix Classic websites, including zellner.realestate with a Velo property search, phpc.biz, and urbanfuelco.com.',
-        'Built ilovefdl.com, a multi-vendor marketplace, community newspaper, and business directory for Fond du Lac, Wisconsin, as an AI-assisted Next.js app using Claude Code, TypeScript, Tailwind, Prisma, Neon Postgres, Stripe Connect, Cloudflare R2, and Vercel.',
+        'Built ilovefdl.com, a multi-vendor marketplace, community newspaper, and business directory for Fond du Lac, Wisconsin, as an AI-assisted Next.js app with Stripe Connect payments.',
         'Built loveyoulocal.com, a coffee store with subscriptions and an affiliate program, and buylocalwisconsin.com, a statewide multi-vendor marketplace, with Next.js, TypeScript, Prisma, and Stripe.',
-        'Maintained and updated existing client websites for performance, responsiveness, and scalability.',
       ],
     },
     {
@@ -177,10 +176,8 @@ export const portfolio: PortfolioData = {
       role: 'Wix Website Designer & Wix Studio Developer',
       periods: ['Jan 2024 – Dec 2024', 'Jun 2025 – May 2026'],
       bullets: [
-        'Designed and developed custom Wix and Wix Studio sites for legal and political campaign projects.',
-        'Built and maintained DanielsForUS.com and the original sholdondaniels.com using Wix Studio with responsive layouts and modern UI/UX.',
+        'Built and maintained DanielsForUS.com, a political campaign site, and the original sholdondaniels.com, a legal practice site, on Wix Studio.',
         'Implemented custom functionality and optimized performance for client engagement and accessibility.',
-        'Provided maintenance, updates, and technical support.',
       ],
     },
     {
@@ -190,8 +187,6 @@ export const portfolio: PortfolioData = {
       bullets: [
         'Designed and developed responsive business websites on Wix Classic, including achievegreatness.co, with Velo for custom features.',
         'Created custom layouts, CMS-driven pages, and interactive features tailored to client requirements.',
-        'Maintained and optimized websites for performance, security, and UX.',
-        'Collaborated directly with clients to deliver scalable, visually engaging web solutions.',
       ],
     },
   ],
@@ -200,23 +195,22 @@ export const portfolio: PortfolioData = {
     {
       slug: 'i-love-fdl',
       title: 'I Love FDL',
-      year: 2026,
       track: 'dev',
       featured: true,
-      category: 'Full-stack · Marketplace & newspaper · 2026',
+      category: 'Marketplace & newspaper · 2026',
       blurb:
         'A multi-vendor marketplace, community newspaper, and business directory for Fond du Lac, Wisconsin. Built as an AI-assisted Next.js application with Stripe Connect, Cloudflare R2, and Neon Postgres.',
       tags: ['Next.js', 'TypeScript', 'Prisma', 'Stripe Connect', 'Tailwind'],
       url: 'https://ilovefdl.com',
-      image: '/assets/ilovefdl.webp',
+      image: '/assets/ilovefdl-directory.webp',
+      heroImage: '/assets/ilovefdl.webp',
     },
     {
       slug: 'the-sauna-mill',
       title: 'The Sauna Mill',
-      year: 2026,
       track: 'dev',
       featured: true,
-      category: 'Full-stack · Directory & marketplace · 2026',
+      category: 'Directory & marketplace · 2026',
       blurb:
         'A nationwide platform for finding a sauna to visit, rent, stay at, buy, or have custom built. Features location-based search, an interactive map, guides, and self-serve listings for owners and businesses.',
       tags: ['Next.js', 'TypeScript', 'Prisma', 'Stripe', 'MapLibre'],
@@ -226,10 +220,9 @@ export const portfolio: PortfolioData = {
     {
       slug: 'love-you-local',
       title: 'Love You Local',
-      year: 2026,
       track: 'dev',
       featured: true,
-      category: 'Full-stack · E-commerce · 2026',
+      category: 'E-commerce · 2026',
       blurb:
         'A coffee store and community brand supporting local businesses and American jobs. Includes Stripe checkout, Coffee Club subscriptions, customer accounts, and an affiliate program.',
       tags: ['Next.js', 'TypeScript', 'Prisma', 'Stripe', 'Tailwind'],
@@ -239,10 +232,9 @@ export const portfolio: PortfolioData = {
     {
       slug: 'shop-wisconsin',
       title: 'Shop Wisconsin',
-      year: 2026,
       track: 'dev',
       featured: true,
-      category: 'Full-stack · Multi-vendor marketplace · 2026',
+      category: 'Multi-vendor marketplace · 2026',
       blurb:
         'A statewide marketplace for Wisconsin-based product businesses. Shoppers can browse by category, region, or map, and choose shipping or in-store pickup, with vendor payments through Stripe Connect.',
       tags: ['Next.js', 'TypeScript', 'Prisma', 'Stripe Connect', 'MapLibre'],
@@ -252,7 +244,6 @@ export const portfolio: PortfolioData = {
     {
       slug: 'zellner-real-estate',
       title: 'Zellner Real Estate',
-      year: 2026,
       track: 'business',
       featured: true,
       category: 'Wix Classic · Real estate · 2026',
@@ -260,12 +251,12 @@ export const portfolio: PortfolioData = {
         'Website for a full-service brokerage in Fond du Lac, Wisconsin, with agent profiles, service pages, and a Velo-powered property search using local MLS listings.',
       tags: ['Wix Classic', 'Velo', 'MLS Search'],
       url: 'https://www.zellner.realestate/',
-      image: '/assets/zellner.webp',
+      image: '/assets/zellner-search.webp',
+      heroImage: '/assets/zellner.webp',
     },
     {
       slug: 'premier-home-property-concierge',
       title: 'Premier Home & Property Concierge',
-      year: 2026,
       track: 'business',
       featured: true,
       category: 'Wix Classic · Property services · 2026',
@@ -278,7 +269,6 @@ export const portfolio: PortfolioData = {
     {
       slug: 'urban-fuel',
       title: 'Urban Fuel & Co',
-      year: 2025,
       track: 'business',
       featured: true,
       category: 'Wix Classic · Coffee shop · 2025',
@@ -291,7 +281,6 @@ export const portfolio: PortfolioData = {
     {
       slug: 'daniels-for-us',
       title: 'Daniels For US',
-      year: 2024,
       track: 'business',
       featured: false,
       category: 'Wix Studio · Political · 2024',
@@ -304,7 +293,6 @@ export const portfolio: PortfolioData = {
     {
       slug: 'sholdon-daniels-pllc',
       title: 'Sholdon Daniels, PLLC',
-      year: 2024,
       track: 'business',
       featured: false,
       category: 'Wix Studio · Legal · 2024',
@@ -318,7 +306,6 @@ export const portfolio: PortfolioData = {
     {
       slug: 'humanitas-staffing',
       title: 'Humanitas Staffing',
-      year: 2025,
       track: 'business',
       featured: true,
       category: 'Wix Classic · Jotform · 2025',
@@ -331,7 +318,6 @@ export const portfolio: PortfolioData = {
     {
       slug: 'ancilla-corporation',
       title: 'Ancilla Corporation',
-      year: 2025,
       track: 'business',
       featured: false,
       category: 'Wix Studio · Business · 2025',
@@ -345,7 +331,6 @@ export const portfolio: PortfolioData = {
     {
       slug: 'achieve-greatness',
       title: 'Achieve Greatness',
-      year: 2021,
       track: 'business',
       featured: true,
       category: 'Wix Classic · Business · 2021',
@@ -363,21 +348,15 @@ export const portfolio: PortfolioData = {
     {
       slug: 'red-team-rl-simulator',
       title: 'Red Team RL Simulator',
-      year: 2026,
       track: 'dev',
       featured: false,
-      category: 'Reinforcement Learning · Security',
+      category: 'Reinforcement Learning · Security · 2026',
       blurb:
         'An interactive penetration-testing environment with reinforcement-learning agents trained via automated GitHub Actions pipelines, visualized through a Next.js frontend. A personal experiment in security tooling and RL.',
       tags: ['Next.js', 'GitHub Actions', 'RL', 'Visualization'],
       url: 'https://jmtchan.github.io/red-team-sim/',
       image: '/assets/redteamsim.webp',
     },
-  ],
-
-  marquee: [
-    'Wix Classic', 'Wix Studio', 'Next.js', 'TypeScript', 'Tailwind', 'Prisma',
-    'PostgreSQL', 'Stripe Connect', 'Cloudflare R2', 'Vercel', 'AI-Assisted', 'SEO',
   ],
 };
 

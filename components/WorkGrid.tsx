@@ -7,17 +7,15 @@ type Kind = 'work' | 'hobby';
 
 /**
  * Decide a balanced layout from the item count.
- * - Clean divisible counts use a plain responsive grid.
- * - "Awkward" odd counts (5, 7, 11…) pull the first item out as a large
- *   feature so the remainder divides evenly — no orphaned last row.
+ * - `wantLead` always pulls the first item out as a large feature.
+ * - Otherwise only "awkward" odd counts (5, 7, 11…) do, so the remainder
+ *   divides evenly — no orphaned last row.
  * Everything collapses to one column on mobile (grid-cols-1 base).
  */
-function layoutFor(n: number): { lead: boolean; grid: string } {
-  if (n <= 1) return { lead: true, grid: '' };
-  if (n % 3 === 0) return { lead: false, grid: 'md:grid-cols-2 lg:grid-cols-3' };
-  if (n % 2 === 0) return { lead: false, grid: 'sm:grid-cols-2' };
-  const rest = n - 1; // odd & not divisible by 3
-  return { lead: true, grid: rest % 3 === 0 ? 'md:grid-cols-2 lg:grid-cols-3' : 'sm:grid-cols-2' };
+function layoutFor(n: number, wantLead: boolean): { lead: boolean; grid: string } {
+  const lead = wantLead || n <= 1 || (n % 3 !== 0 && n % 2 !== 0);
+  const rest = lead ? n - 1 : n;
+  return { lead, grid: rest % 3 === 0 ? 'md:grid-cols-2 lg:grid-cols-3' : 'sm:grid-cols-2' };
 }
 
 function Placeholder({ kind }: { kind: Kind }) {
@@ -33,7 +31,7 @@ function Tags({ tags }: { tags: string[] }) {
   return (
     <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
       {tags.map((t) => (
-        <span key={t} className="font-mono text-[11px] text-subtle">
+        <span key={t} className="font-mono text-xs text-subtle">
           {t}
         </span>
       ))}
@@ -43,7 +41,7 @@ function Tags({ tags }: { tags: string[] }) {
 
 function Category({ children }: { children: string }) {
   return (
-    <p className="font-mono text-[10px] uppercase tracking-wider text-subtle">{children}</p>
+    <p className="font-mono text-xs uppercase tracking-wide text-subtle">{children}</p>
   );
 }
 
@@ -87,10 +85,7 @@ function FeatureCard({ project, kind }: { project: Project; kind: Kind }) {
       </div>
       <div className="flex flex-col justify-center gap-4 p-6 md:p-8">
         <Category>{project.category}</Category>
-        <div className="flex items-baseline justify-between gap-3">
-          <h3 className="font-serif text-2xl font-semibold text-foreground md:text-3xl">{project.title}</h3>
-          <span className="font-mono text-xs text-subtle">{project.year}</span>
-        </div>
+        <h3 className="font-serif text-2xl font-semibold text-foreground md:text-3xl">{project.title}</h3>
         <p className="max-w-[55ch] text-base leading-relaxed text-muted">{project.blurb}</p>
         <Tags tags={project.tags} />
         <div className="pt-1">
@@ -120,10 +115,7 @@ function GridCard({ project, kind }: { project: Project; kind: Kind }) {
       </div>
       <div className="flex flex-1 flex-col p-5">
         <Category>{project.category}</Category>
-        <div className="mt-2 flex items-baseline justify-between gap-3">
-          <h3 className="font-serif text-xl font-semibold text-foreground">{project.title}</h3>
-          <span className="font-mono text-xs text-subtle">{project.year}</span>
-        </div>
+        <h3 className="mt-2 font-serif text-xl font-semibold text-foreground">{project.title}</h3>
         <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">{project.blurb}</p>
         <div className="mt-4 border-t border-border pt-4">
           <Tags tags={project.tags} />
@@ -139,13 +131,16 @@ function GridCard({ project, kind }: { project: Project; kind: Kind }) {
 export default function WorkGrid({
   items,
   kind = 'work',
+  lead: wantLead = false,
 }: {
   items: Project[];
   kind?: Kind;
+  /** show the first item as a large feature card */
+  lead?: boolean;
 }) {
   if (items.length === 0) return null;
 
-  const { lead, grid } = layoutFor(items.length);
+  const { lead, grid } = layoutFor(items.length, wantLead);
   const leadItem = lead ? items[0] : null;
   const rest = lead ? items.slice(1) : items;
 
@@ -153,7 +148,7 @@ export default function WorkGrid({
     <div className="space-y-6">
       {leadItem && <FeatureCard project={leadItem} kind={kind} />}
       {rest.length > 0 && (
-        <div className={`grid auto-rows-fr grid-cols-1 gap-6 ${grid}`}>
+        <div className={`grid grid-cols-1 gap-6 sm:auto-rows-fr ${grid}`}>
           {rest.map((p) => (
             <GridCard key={p.slug} project={p} kind={kind} />
           ))}

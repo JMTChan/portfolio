@@ -13,7 +13,7 @@ export default function Hobbies() {
   if (!isDevMode) return null;
 
   return (
-    <section id="hobbies" className="mx-auto w-full max-w-wrap scroll-mt-24 px-6 py-24 sm:px-8">
+    <section id="hobbies" className="mx-auto w-full max-w-wrap scroll-mt-24 px-6 py-12 sm:px-8 sm:py-16">
       <Reveal>
         <SectionHead index="05" title="Hobbies" slug="hobbies" sub="Things I build for fun" />
       </Reveal>

@@ -1,20 +1,11 @@
 'use client';
 
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { useTheme } from '@/context/ThemeProvider';
-import { getContent } from '@/lib/portfolio-data';
+import { BASE_PATH, getContent, getProjects } from '@/lib/portfolio-data';
 import Typewriter from './Typewriter';
 import WordReveal from './WordReveal';
-
-const STACK: [string, string][] = [
-  ['cms', 'Wix Classic'],
-  ['code', 'TypeScript + Velo'],
-  ['app', 'Next.js'],
-  ['database', 'Postgres · Neon'],
-  ['payments', 'Stripe Connect'],
-  ['ai', 'Claude Code'],
-];
 
 const swap = {
   initial: { opacity: 0, y: 20 },
@@ -26,10 +17,11 @@ const swap = {
 export default function Hero() {
   const { mode, isDevMode } = useTheme();
   const c = getContent(mode);
+  const main = getProjects(mode).featured[0];
 
   return (
-    <header id="top" className="mx-auto w-full max-w-wrap px-6 pb-16 pt-28 sm:px-8 sm:pt-32">
-      <div className="grid items-end gap-12 md:grid-cols-[1.6fr_1fr] md:gap-16">
+    <header id="top" className="mx-auto w-full max-w-wrap px-6 pb-12 pt-28 sm:px-8 sm:pb-16 sm:pt-32">
+      <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.05fr] lg:gap-14">
         {/* LEFT — swaps wholesale on toggle */}
         <div>
           <AnimatePresence mode="wait">
@@ -50,7 +42,7 @@ export default function Hero() {
                 className={
                   isDevMode
                     ? 'max-w-[18ch] text-4xl font-semibold leading-[1.05] tracking-tightest text-foreground sm:text-5xl lg:text-6xl'
-                    : 'max-w-[15ch] font-serif text-5xl font-semibold leading-[0.98] tracking-tightest text-foreground sm:text-6xl lg:text-7xl'
+                    : 'max-w-[15ch] font-serif text-5xl font-semibold leading-[0.98] tracking-tightest text-foreground sm:text-6xl'
                 }
               >
                 <WordReveal text={c.headline} />
@@ -93,33 +85,34 @@ export default function Hero() {
           </AnimatePresence>
         </div>
 
-        {/* RIGHT — colophon, themed but uncluttered */}
+        {/* RIGHT — the lead project for this mode, framed like a browser window */}
         <AnimatePresence mode="wait">
-          <motion.aside
-            key={mode}
-            {...swap}
-            className="rounded border border-border-strong bg-surface p-1"
-          >
-            <div className="flex items-center justify-between px-3 py-2.5 font-mono text-[11px] uppercase tracking-[0.06em] text-subtle">
-              <span>The Stack</span>
-              <span>2026</span>
-            </div>
-            <dl className="rounded border border-border bg-background">
-              {STACK.map(([k, v], i) => (
-                <div
-                  key={k}
-                  className={`flex items-center justify-between gap-4 px-4 py-3 text-sm ${
-                    i < STACK.length - 1 ? 'border-b border-border' : ''
-                  }`}
-                >
-                  <dt className="font-mono text-xs text-subtle">{k}</dt>
-                  <dd className={`font-medium ${k === 'ai' ? 'text-accent' : 'text-foreground'}`}>
-                    {v}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </motion.aside>
+          <motion.div key={mode} {...swap}>
+            <a
+              href={main.url ?? '#projects'}
+              target={main.url ? '_blank' : undefined}
+              rel={main.url ? 'noopener noreferrer' : undefined}
+              className="group block overflow-hidden rounded border border-border-strong bg-surface transition-colors duration-300 ease-editorial hover:border-accent"
+            >
+              <span aria-hidden className="flex gap-1.5 border-b border-border px-3.5 py-3">
+                <span className="h-2 w-2 rounded-full bg-border-strong" />
+                <span className="h-2 w-2 rounded-full bg-border-strong" />
+                <span className="h-2 w-2 rounded-full bg-border-strong" />
+              </span>
+              <img
+                src={`${BASE_PATH}${main.heroImage ?? main.image}`}
+                alt={`${main.title} homepage`}
+                className="aspect-[16/10] w-full object-cover object-top"
+              />
+              <span className="flex items-center justify-between gap-4 border-t border-border px-4 py-3">
+                <span className="font-serif text-base font-semibold text-foreground">{main.title}</span>
+                <span className="inline-flex shrink-0 items-center gap-1.5 text-sm font-medium text-accent">
+                  Visit site
+                  <ArrowUpRight className="h-4 w-4" />
+                </span>
+              </span>
+            </a>
+          </motion.div>
         </AnimatePresence>
       </div>
     </header>

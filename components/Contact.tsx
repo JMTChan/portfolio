@@ -25,7 +25,7 @@ export default function Contact() {
   ];
 
   return (
-    <section id="contact" className="mx-auto w-full max-w-wrap scroll-mt-24 px-6 py-24 sm:px-8">
+    <section id="contact" className="mx-auto w-full max-w-wrap scroll-mt-24 px-6 py-12 sm:px-8 sm:py-16">
       <Reveal>
         <SectionHead index={index} title="Contact" slug="contact" sub="Open to work · worldwide" />
       </Reveal>

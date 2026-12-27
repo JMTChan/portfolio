@@ -10,23 +10,23 @@ export default function Skills() {
   const c = getContent(mode);
 
   return (
-    <section id="skills" className="mx-auto w-full max-w-wrap scroll-mt-24 px-6 py-24 sm:px-8">
+    <section id="skills" className="mx-auto w-full max-w-wrap scroll-mt-24 px-6 py-12 sm:px-8 sm:py-16">
       <Reveal>
         <SectionHead
-          index="02"
+          index="04"
           title="Skills & Stack"
           slug="skills"
           sub="Two ecosystems, one consistent craft"
         />
       </Reveal>
 
-      <div className="grid gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-px border border-border bg-border grid-cols-2 lg:grid-cols-4">
         {portfolio.skillGroups.map((group, i) => {
           const active = group.label === c.emphasisGroup;
           return (
             <Reveal key={group.label} delay={i * 0.08}>
               <div
-                className={`h-full p-6 transition-colors duration-500 ease-editorial ${
+                className={`h-full p-4 sm:p-6 transition-colors duration-500 ease-editorial ${
                   active ? 'bg-surface-2' : 'bg-background'
                 }`}
               >

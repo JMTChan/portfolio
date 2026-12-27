@@ -8,10 +8,10 @@ import { portfolio, getContent } from '@/lib/portfolio-data';
 import RealityToggle from './RealityToggle';
 
 const LINKS = [
-  ['About', '#about'],
-  ['Skills', '#skills'],
-  ['Experience', '#experience'],
   ['Work', '#projects'],
+  ['About', '#about'],
+  ['Experience', '#experience'],
+  ['Skills', '#skills'],
   ['Contact', '#contact'],
 ] as const;
 
@@ -84,12 +84,12 @@ export default function Nav() {
           <span className="font-serif text-lg font-semibold tracking-tight text-foreground">
             {portfolio.identity.name}
           </span>
-          <span className="hidden font-mono text-[10px] uppercase tracking-[0.08em] text-subtle sm:inline">
+          <span className="hidden font-mono text-xs uppercase tracking-[0.04em] text-subtle lg:inline">
             {content.tagline}
           </span>
         </a>
 
-        <div className="hidden items-center gap-7 md:flex">
+        <div className="hidden items-center gap-4 md:flex lg:gap-7">
           {LINKS.map(([label, href]) => (
             <a
               key={href}

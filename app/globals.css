@@ -17,7 +17,7 @@
   --color-surface-2: 233 227 214;
   --color-fg: 26 23 20;
   --color-fg-muted: 74 69 64;
-  --color-fg-subtle: 115 108 99;
+  --color-fg-subtle: 102 95 87;
   --color-border: 216 208 194;
   --color-border-strong: 196 187 171;
   --color-accent: 29 78 216;
@@ -31,7 +31,7 @@
   --color-surface-2: 48 43 37;   /* #302b25 */
   --color-fg: 244 241 234;       /* #f4f1ea  (paper theme's paper) */
   --color-fg-muted: 196 187 171; /* #c4bbab  warm muted */
-  --color-fg-subtle: 138 129 112;/* #8a8170  warm meta */
+  --color-fg-subtle: 163 154 136;/* #a39a88  warm meta */
   --color-border: 51 46 40;      /* #332e28 */
   --color-border-strong: 74 67 59;/* #4a433b */
   --color-accent: 79 124 245;    /* #4f7cf5  lifted ink-blue (sibling of business #1d4ed8) */

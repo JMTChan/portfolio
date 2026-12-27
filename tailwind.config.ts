@@ -54,10 +54,6 @@ const config: Config = {
         tightest: '-0.025em',
       },
       keyframes: {
-        marquee: {
-          '0%': { transform: 'translateX(0)' },
-          '100%': { transform: 'translateX(-50%)' },
-        },
         pulse2: {
           '0%': { transform: 'scale(0.6)', opacity: '0.45' },
           '80%, 100%': { transform: 'scale(2.5)', opacity: '0' },
@@ -68,7 +64,6 @@ const config: Config = {
         },
       },
       animation: {
-        marquee: 'marquee 32s linear infinite',
         pulse2: 'pulse2 2.6s cubic-bezier(0.16, 1, 0.3, 1) infinite',
         blink: 'blink 1s steps(2) infinite',
       },

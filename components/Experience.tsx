@@ -9,12 +9,12 @@ export default function Experience() {
   const { mode } = useTheme();
 
   return (
-    <section id="experience" className="mx-auto w-full max-w-wrap scroll-mt-24 px-6 py-24 sm:px-8">
+    <section id="experience" className="mx-auto w-full max-w-wrap scroll-mt-24 px-6 py-12 sm:px-8 sm:py-16">
       <Reveal>
         <SectionHead index="03" title="Experience" slug="experience" sub="Where the work has been" />
       </Reveal>
 
-      <div className="border-t border-border">
+      <div className="-mt-10">
         {portfolio.experience.map((job, i) => (
           <Reveal key={job.company} delay={i * 0.08}>
             <article className="grid gap-4 border-b border-border py-8 md:grid-cols-[1fr_2fr] md:gap-12">

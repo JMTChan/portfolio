@@ -20,7 +20,7 @@ export default function SectionHead({ index, title, sub }: SectionHeadProps) {
   const { mode } = useTheme();
 
   return (
-    <div className="mb-12 border-b border-border-strong pb-5">
+    <div className="mb-10 border-b border-border-strong pb-5">
       <AnimatePresence mode="wait" initial={false}>
         {mode === 'business' ? (
           <motion.div
